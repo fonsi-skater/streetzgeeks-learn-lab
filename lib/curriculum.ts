@@ -1,0 +1,509 @@
+// Streetzgeeks Learn Lab — Curriculum data model & seed content
+// MVP Track: Computer Science Fundamentals (DSA)
+
+export type Resource = {
+  title: string;
+  url: string;
+  source: string;
+};
+
+export type Unit = {
+  slug: string;
+  title: string;
+  summary: string;
+  explainer: string[];
+  resources: Resource[];
+  practice: string;
+  jobMarket: string;
+};
+
+export type Module = {
+  slug: string;
+  number: number;
+  title: string;
+  level: "Beginner" | "Intermediate" | "Advanced";
+  description: string;
+  units: Unit[];
+};
+
+export type Course = {
+  slug: string;
+  title: string;
+  discipline: string;
+  tagline: string;
+  description: string;
+  standards: string[];
+  modules: Module[];
+};
+
+const csFundamentals: Course = {
+  slug: "cs-fundamentals",
+  title: "Computer Science Fundamentals",
+  discipline: "Computer Science",
+  tagline: "From 'how does a computer even work?' to passing technical interviews.",
+  description:
+    "A complete Data Structures & Algorithms path sequenced from easiest to hardest, mapped to standard university curricula and grounded in how these concepts show up in real engineering jobs.",
+  standards: [
+    "ACM/IEEE CS2013 Curriculum Guidelines (AL/DS knowledge areas)",
+    "MIT 6.006 Introduction to Algorithms (OpenCourseWare)",
+    "Harvard CS50 (free)",
+    "Teach Yourself CS syllabus",
+  ],
+  modules: [
+    {
+      slug: "how-computers-think",
+      number: 1,
+      title: "How Computers Think",
+      level: "Beginner",
+      description:
+        "Binary numbers, memory as a grid of boxes, and what actually happens when your code runs.",
+      units: [
+        {
+          slug: "binary-and-data-representation",
+          title: "Binary & How Computers Represent Data",
+          summary: "Why everything is 0s and 1s, and how those become numbers, text, and images.",
+          explainer: [
+            "Computers are built from billions of tiny switches that can only be ON or OFF. Everything — this sentence, a song, your bank balance — is encoded as patterns of OFF (0) and ON (1).",
+            "Counting in binary works exactly like decimal, except each place value doubles instead of going up by ten: 1, 2, 4, 8, 16... So binary 1011 means 8+0+2+1 = 11. Hexadecimal is just a shorthand where one digit covers four binary digits.",
+            "Text becomes numbers through agreed tables like ASCII ('A' = 65). Images become grids of pixels, each pixel three numbers for red, green, blue. No magic — just consistent encodings everyone agreed on.",
+            "Why care? Every encoding bug, every 'why is my integer negative?' overflow, and every bit-manipulation interview question starts here.",
+          ],
+          resources: [
+            { title: "CS50 Lecture 0 — free Harvard intro", url: "https://cs50.harvard.edu/x/weeks/0/", source: "Harvard CS50" },
+            { title: "Teach Yourself Computer Science reading list", url: "https://teachyourselfcs.com/", source: "TeachYourselfCS" },
+          ],
+          practice:
+            "On paper: convert decimal 45 to binary and back; convert binary 11010110 to decimal. Then write a function toBin(n) that prints the binary representation of any positive integer WITHOUT built-in conversion functions.",
+          jobMarket:
+            "IP addresses and subnet masks (networking), color codes in frontend work, permission bits (chmod 755) in DevOps, and bitwise flags in real APIs all lean on this.",
+        },
+        {
+          slug: "memory-and-variables",
+          title: "Memory, Variables & Pointers (Intuition First)",
+          summary: "Memory as numbered boxes; what a variable really is; why pointers exist.",
+          explainer: [
+            "RAM is a gigantic street of houses, each with a unique address. Every variable is a labeled house on that street; assignment copies contents from one house into another.",
+            "A pointer is just an address written on paper. Instead of copying a whole warehouse of data, you carry its address. Python/JavaScript hide pointers, but references, object identity, and 'why did my function change the caller's list?' are pointer behavior underneath.",
+            "Stack vs heap: the stack is fast short-term storage for function-local things (auto-cleaned); the heap is open space for big or long-lived objects you allocate deliberately.",
+            "This intuition makes arrays, linked lists, recursion depth limits, and pass-by-value-vs-reference feel obvious instead of mystical.",
+          ],
+          resources: [
+            { title: "Pointers in C — CS50 Week 4 notes", url: "https://cs50.harvard.edu/x/weeks/4/", source: "Harvard CS50" },
+            { title: "Stack vs Heap explained", url: "https://stackoverflow.com/questions/79923/what-and-where-are-the-stack-and-heap", source: "Stack Overflow" },
+          ],
+          practice:
+            "In Python run: a = [1,2,3]; b = a; b.append(4); print(a). Explain aloud why 'a' changed. Then repeat with integers (a = 5). Explain why results differ.",
+          jobMarket:
+            "Accidentally sharing object references and mutating shared state causes real production bugs daily; shallow vs deep copying is a classic first-weeks-on-the-job lesson.",
+        },
+        {
+          slug: "what-is-an-algorithm",
+          title: "What Is an Algorithm?",
+          summary: "Precise step-by-step instructions — and how two correct solutions can differ wildly in cost.",
+          explainer: [
+            "An algorithm is a finite, unambiguous sequence of steps that solves a problem. A recipe is an algorithm; so is long division. The interesting question is never just 'does it work?' but 'at what cost?'",
+            "Classic demo: finding a name in a phone book. Checking every page works. Opening the middle, discarding half, repeating — also works, but absurdly faster. Same problem, same input, radically different cost. That gap is what this entire course studies.",
+            "Algorithms are language-independent. Merge sort is merge sort in Python, Rust, or pseudocode. That's why we focus on ideas first, syntax second.",
+          ],
+          resources: [
+            { title: "Khan Academy: What is an algorithm?", url: "https://www.khanacademy.org/computing/computer-science/algorithms/intro-to-algorithms/v/what-are-algorithms", source: "Khan Academy" },
+          ],
+          practice:
+            "Write precise step-by-step instructions for making a cup of tea, then re-read tomorrow and try to break them. Which edge case did you miss? Edge-case thinking IS algorithm design.",
+          jobMarket:
+            "'Describe how you'd approach X' questions test exactly this: translating vague reality into precise steps before writing code.",
+        },
+      ],
+    },
+    {
+      slug: "complexity-analysis",
+      number: 2,
+      title: "Complexity Analysis (Big-O)",
+      level: "Beginner",
+      description:
+        "How to measure an algorithm's cost abstractly — the single most-used concept in technical interviews.",
+      units: [
+        {
+          slug: "big-o-intuition",
+          title: "Big-O Intuition Without the Math Degree",
+          summary: "Growth curves, the common complexity classes, and why constants don't matter at scale.",
+          explainer: [
+            "Big-O answers one question: as input grows, how does running time GROW? Not seconds (hardware-dependent) but the shape of growth.",
+            "The classes you'll live with: O(1) constant (array index), O(log n) (binary search — doubling input adds ONE step), O(n) linear scan, O(n log n) good sorts, O(n²) nested loops, O(2^n) naive recursion (catastrophic).",
+            "Constants drop away because Big-O describes growth shape, not exact time. A 5n O(n) solution beats an n² O(n²) solution once n grows — and modern datasets make n huge very often.",
+            "Practical rule: one loop over n = O(n); loop inside loop = O(n²); halving each step = O(log n). This heuristic gets 90% of real analysis right.",
+          ],
+          resources: [
+            { title: "Big-O notation visually explained", url: "https://www.youtube.com/watch?v=v4cd1O4zkGw", source: "YouTube — HackerRank" },
+            { title: "Big-O Cheat Sheet with interactive graphs", url: "https://www.bigocheatsheet.com/", source: "bigocheatsheet.com" },
+            { title: "MIT 6.006 Lecture 1: Asymptotic Complexity", url: "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-1-course-overview-asymptotic-complexity/", source: "MIT OpenCourseWare" },
+          ],
+          practice:
+            "State the complexity: (a) printing every item in a list; (b) comparing all pairs; (c) repeatedly halving until 1 item remains; (d) hash map lookup. Then analyze the loops of any recent code you wrote.",
+          jobMarket:
+            "'What's the time/space complexity?' is table stakes in interviews. In production, choosing O(n²) over O(n) on a million rows is seconds vs hours of runtime — it decides architectures.",
+        },
+        {
+          slug: "analyzing-real-code",
+          title: "Analyzing Real Code (Space Too!)",
+          summary: "Reading unfamiliar code and estimating its cost — including memory, not just time.",
+          explainer: [
+            "Time complexity is half the story. Space complexity measures extra memory needed. Recursion vs iteration often trades stack space against speed.",
+            "Hidden costs to watch: string concatenation in a loop creates new strings each iteration (intended O(n) becomes O(n²)); list slicing copies everything (extra space); recursion stacks up call frames (O(depth)).",
+            "There's always a trade-off frontier: hash maps give O(1) lookups by spending O(n) memory. Articulating trade-offs explicitly — 'fast lookups for more memory' — is exactly what interviewers want to hear.",
+          ],
+          resources: [
+            { title: "Algorithm Analysis chapter — free textbook", url: "https://runestone.academy/ns/books/published/pythonds/AlgorithmAnalysis/BigONotation.html", source: "Runestone Academy" },
+            { title: "Time vs Space complexity trade-offs", url: "https://stackoverflow.com/questions/19113321/time-vs-space-complexity", source: "Stack Overflow" },
+          ],
+          practice:
+            "Find any GitHub function >20 lines in a language you know. Estimate time AND space complexity and post your reasoning in the discussion below. Estimating unfamiliar code is the actual job skill.",
+          jobMarket:
+            "Code review at real companies regularly includes 'this will be O(n²) at our data size — refactor.' Being the person who spots this early builds reputation from week one.",
+        },
+      ],
+    },
+    {
+      slug: "arrays-and-strings",
+      number: 3,
+      title: "Arrays & Strings",
+      level: "Beginner",
+      description:
+        "The workhorse data structure — plus the two most reused interview patterns: two pointers and sliding window.",
+      units: [
+        {
+          slug: "arrays-fundamentals",
+          title: "Array Fundamentals & Why Indexing Is O(1)",
+          summary: "Contiguous memory means instant access — and painful middle inserts.",
+          explainer: [
+            "An array stores elements side-by-side in contiguous memory. Element i lives at base + i × size, so any index is one computation away: O(1) random access. This single fact drives everything else about arrays.",
+            "The flip side: inserting mid-array shifts every following element — O(n). Growing past capacity means allocating new space and copying everything. Other structures (linked lists, next) flip these trade-offs.",
+            "Arrays become powerful with technique: sorting enables binary search; prefix sums give O(1) range sums after O(n) preprocessing; multiple 'pointers' can collapse quadratic problems to linear ones.",
+          ],
+          resources: [
+            { title: "Array visualization tool", url: "https://www.cs.usfca.edu/~galles/visualization/ArrayList.html", source: "USF Interactive Visualizations" },
+            { title: "Problem Solving with Algorithms and Data Structures (free book)", url: "https://runestone.academy/ns/books/published/pythonds/index.html", source: "Runestone Academy" },
+          ],
+          practice:
+            "Implement reverse(arr) in place using two pointers swapping toward the middle. Then rotate(arr, k) using the reversal trick: reverse the whole array, then reverse each half. Both are classic warm-up interview questions.",
+          jobMarket:
+            "Bulk data processing, pagination windows, CSV/image buffers — all sit on arrays and their cost model. Reversal/rotation tricks appear verbatim in interviews everywhere.",
+        },
+        {
+          slug: "two-pointers-pattern",
+          title: "The Two-Pointer Pattern",
+          summary: "Turn O(n²) pair-scanning into O(n) with indexes walking strategically from both ends.",
+          explainer: [
+            "Many problems ask about PAIRS: 'two numbers summing to a target', 'is this a palindrome?'. Naive scanning of all pairs costs O(n²); two pointers usually cut it to O(n).",
+            "Pattern: put one pointer at each end of a SORTED array. Sum too big? Move right inward. Too small? Move left. Each move permanently eliminates one candidate — that's the correctness proof.",
+            "Variants you'll reuse forever: slow/fast pointers for cycle detection (next module), converging pointers for palindromes, read/write pointers for in-place filtering.",
+          ],
+          resources: [
+            { title: "Two-pointer technique — LeetCode explore card", url: "https://leetcode.com/explore/learn/card/array-and-string/", source: "LeetCode Explore" },
+          ],
+          practice:
+            "Solve: (1) palindrome check ignoring spaces/punctuation; (2) Two Sum II on a sorted array; (3) Container With Most Water (LC #11). For each, write WHY moving your pointer was safe.",
+          jobMarket:
+            "Palindrome checks live in real text pipelines; window/range scans appear in log analysis. Two-pointer reasoning shows up in optimization discussions at every interview level.",
+        },
+        {
+          slug: "sliding-window-pattern",
+          title: "The Sliding Window Pattern",
+          summary: "O(n) subarray analysis without recomputing — behind countless medium problems.",
+          explainer: [
+            "Problem shape: 'longest substring with property X', 'max sum subarray of length k'. Brute force examines every window in O(n·k); sliding windows let each element enter and leave once: O(n).",
+            "Fixed-size variant: keep a running sum — subtract leaving element, add entering one. Variable-size variant: grow right freely; shrink left while constraint is violated; track best seen.",
+            "Mental unlock: most subarray problems ARE sliding-window problems. Ask 'can I update my answer cheaply when the window shifts?' If yes — window it.",
+          ],
+          resources: [
+            { title: "Window Sliding Technique explained", url: "https://www.geeksforgeeks.org/window-sliding-technique/", source: "GeeksforGeeks" },
+            { title: "Longest Substring Without Repeating Characters (LC #3)", url: "https://leetcode.com/problems/longest-substring-without-repeating-characters/", source: "LeetCode" },
+          ],
+          practice:
+            "Solve: (1) max sum of k consecutive elements; (2) LC #3 even though it stings. First write brute force, THEN convert to a window; compare complexities.",
+          jobMarket:
+            "Moving-average analytics (sensor data, stock ticks, monitoring dashboards) are literally fixed-size sliding windows. Recognizing the pattern = recognizing what dashboards need under the hood.",
+        },
+      ],
+    },
+    {
+      slug: "linked-lists",
+      number: 4,
+      title: "Linked Lists",
+      level: "Intermediate",
+      description:
+        "Chains of nodes trading random access for cheap insertion — plus the famous cycle-detection trick.",
+      units: [
+        {
+          slug: "linked-list-fundamentals",
+          title: "Linked List Fundamentals & Array Trade-offs",
+          summary: "Nodes + pointers; O(1) insert/delete vs O(n) access; building one from scratch.",
+          explainer: [
+            "A linked list is nodes scattered anywhere in memory, each holding data and a pointer to the next node. The head marks the entry; the last node points to null.",
+            "Trade-offs vs arrays: insert/delete at a known position is O(1) — just rewiring two pointers — vs O(n) shifting for arrays. But reaching item i means walking from the head (O(n)) vs array's O(1). Lists also spend memory on pointers and suffer poor cache locality in practice.",
+            "Implementing insertion/deletion by hand at least once is non-negotiable — the pointer gymnastics is where understanding forms. Doubly linked lists add a prev pointer for backward traversal at extra memory cost.",
+          ],
+          resources: [
+            { title: "Linked List visualization (animated insert/delete)", url: "https://www.cs.usfca.edu/~galles/visualization/LinkedList.html", source: "USF Interactive Visualizations" },
+            { title: "Linked Lists chapter — free textbook", url: "https://runestone.academy/ns/books/published/pythonds/BasicDS/ImplementinganUnorderedListLinkedLists.html", source: "Runestone Academy" },
+          ],
+          practice:
+            "Build a singly linked list class from scratch: append, prepend, delete(value), and reverse() — by manipulating next pointers only, no library helpers. If you can implement reverse-in-place cold, this module is done.",
+          jobMarket:
+            "Undo/redo history, playlists, LRU caches, and blockchain-style chains are linked concepts in production. Reversal questions still appear constantly, especially for junior roles.",
+        },
+        {
+          slug: "fast-slow-pointers",
+          title: "Fast & Slow Pointers (Floyd's Cycle Detection)",
+          summary: "Detect cycles, find middles, locate kth-from-end — one elegant pattern covers them all.",
+          explainer: [
+            "Two pointers start at the head: slow moves 1 step per loop, fast moves 2. No cycle → fast hits null. Cycle → fast laps slow and they must meet inside it. O(n) time, O(1) space, no visited-set required.",
+            "Same kit solves other classics: finding the middle (fast finishes → slow is midway), and kth-from-end (advance runner k steps first, then walk both together).",
+            "Key insight worth internalizing: relative speed. Inside the cycle fast closes the gap by ONE per step — guaranteeing a meeting instead of orbiting forever. Explaining this out loud is exactly what interviewers listen for.",
+          ],
+          resources: [
+            { title: "Floyd's tortoise and hare algorithm", url: "https://en.wikipedia.org/wiki/Cycle_detection#Floyd%27s_tortoise_and_hare", source: "Wikipedia" },
+          ],
+          practice:
+            "Add hasCycle() to your LinkedList using fast/slow. Then findMiddle(). Hard mode: Linked List Cycle II — find WHERE the cycle begins and explain the math for why resetting one pointer to head finds the entry point.",
+          jobMarket:
+            "Cycle detection guards real systems against infinite loops: broken parent-child references, circular imports, workflow engines revisiting states. This pattern ships in production libraries.",
+        },
+      ],
+    },
+    {
+      slug: "stacks-and-queues",
+      number: 5,
+      title: "Stacks & Queues",
+      level: "Intermediate",
+      description:
+        "Two 'access-restricted' structures whose constraints are their superpower — powering everything from undo buttons to CPU scheduling.",
+      units: [
+        {
+          slug: "stacks-lifo",
+          title: "Stacks (LIFO) & the Monotonic Stack Pattern",
+          summary: "Last-in-first-out; balanced parentheses; the nearest-greater-element family of problems.",
+          explainer: [
+            "A stack lets you push and pop from one end only: Last In, First Out. That restriction sounds limiting but is exactly why it models nested structure — every '{' must be closed by its most recent unclosed partner.",
+            "Classic application: matching brackets. Push openers; on each closer, check whether the top of the stack is the matching opener. Wrong match or empty stack = invalid. This exact question opens many interviews.",
+            "The monotonic stack upgrade: keep the stack sorted as you scan an array, popping elements that break the invariant. It solves 'next greater element', 'largest rectangle in histogram' and daily-temperatures problems in O(n) where brute force is O(n²). The trick: each element is pushed once and popped once.",
+          ],
+          resources: [
+            { title: "Stack visualization tool", url: "https://www.cs.usfca.edu/~galles/visualization/StackLL.html", source: "USF Interactive Visualizations" },
+            { title: "Valid Parentheses (LeetCode #20)", url: "https://leetcode.com/problems/valid-parentheses/", source: "LeetCode" },
+            { title: "Monotonic stack explained", url: "https://liuzhenglaichn.gitbook.io/algorithm/monotonic-stack", source: "Tech interview notes" },
+          ],
+          practice:
+            "Implement a stack class (push/pop/peek/isMin-less helpers not needed yet). Solve Valid Parentheses (#20), then Daily Temperatures (#739). For #739 write down WHY brute force was O(n²) and how the stack made it O(n).",
+          jobMarket:
+            "Undo/redo stacks in editors, browser back-history, call stacks executing your code, expression parsing in calculators/compilers, and DFS implementations all run on stacks.",
+        },
+        {
+          slug: "queues-and-deques",
+          title: "Queues & Deques (FIFO)",
+          summary: "First-in-first-out fairness; deques sliding windows; BFS's best friend (coming in graphs).",
+          explainer: [
+            "A queue adds at the back, removes from the front — First In, First Out. It encodes FAIRNESS: whoever arrived first gets served first. Print jobs, task schedulers, message queues in distributed systems — all FIFO by design.",
+            "Implementation gotcha: with arrays, naively shifting everything forward on dequeue is O(n); use a ring buffer or a proper deque library instead, which gives O(1) operations at both ends.",
+            "A deque (double-ended queue) extends queues to allow pushing/popping both ends — ideal for sliding-window maximum problems and for building both stacks and queues from one structure.",
+            "Remember this when we hit graphs: BFS is defined by a queue the way DFS is defined by a stack.",
+          ],
+          resources: [
+            { title: "Queue visualization tool", url: "https://www.cs.usfca.edu/~galles/visualization/QueueLL.html", source: "USF Interactive Visualizations" },
+            { title: "Sliding Window Maximum (LeetCode #239)", url: "https://leetcode.com/problems/sliding-window-maximum/", source: "LeetCode" },
+          ],
+          practice:
+            "Implement a queue using two stacks (LeetCode #232) — then explain amortized O(1). Bonus: use a deque to solve Sliding Window Maximum (#239).",
+          jobMarket:
+            "RabbitMQ/Kafka-style message queues literally run the internet's async plumbing. Job schedulers, rate limiters, and OS process queues are FIFO structures you'll configure and debug as an engineer.",
+        },
+      ],
+    },
+    {
+      slug: "recursion-and-sorting",
+      number: 6,
+      title: "Recursion & Sorting",
+      level: "Intermediate",
+      description:
+        "Thinking in self-similar steps, then applying it to the divide-and-conquer sorting algorithms every interviewer asks about.",
+      units: [
+        {
+          slug: "recursion-fundamentals",
+          title: "Recursion Fundamentals & the Call Stack",
+          summary: "Base cases, recursive cases, and why 'it just calls itself' isn't magic.",
+          explainer: [
+            "A recursive function solves a problem by solving a SMALLER version of the same problem. Every correct recursion has two parts: a base case (when to stop) and a recursive case (how to shrink toward it).",
+            "The magic trick is the call stack: each call gets its own frame with its own local variables. When you trace execution by hand — down to the base case, then values returning back up — recursion stops being mystical.",
+            "Cost warning: depth costs memory (O(depth) stack frames). A bad base case gives a stack overflow. Techniques ahead: memoization turns exponential tree recursions linear (Dynamic Programming module), and any recursion can be converted to iteration using an explicit stack.",
+            "Debugging ritual that always works: print your inputs at function entry, indent by depth. You'll SEE the branching tree of calls and instantly spot missing base cases.",
+          ],
+          resources: [
+            { title: "Recursion — Khan Academy intro", url: "https://www.khanacademy.org/computing/computer-science/algorithms/recursive-algorithms/a/recursion", source: "Khan Academy" },
+            { title: "CS50 Recursion short", url: "https://www.youtube.com/watch?v=t4MSwiqfLaY", source: "YouTube — CS50" },
+          ],
+          practice:
+            "Write recursive factorial(n), fibonacci(n), and a recursive reverseString(s). For factorial, draw the full call-stack diagram for n=4 showing frames stacking up then unwinding. Then rewrite all three iteratively and compare trade-offs.",
+          jobMarket:
+            "Recursive thinking is mandatory for trees, JSON/XML parsing, file-system walking, org-chart/category traversal, and every top-down dynamic-programming interview question.",
+        },
+        {
+          slug: "sorting-algorithms",
+          title: "Sorting: Bubble, Merge & Quick Sort",
+          summary: "Why O(n log n) is the ceiling for comparison sorts, and how merge/quick sort get there.",
+          explainer: [
+            "Bubble sort (compare neighbors, swap; repeat) is O(n²) — fine as a teaching tool, never in production. Its real lesson: nested passes over unsorted data are expensive.",
+            "Merge sort splits the array in half recursively, sorts halves, then MERGES two sorted halves in linear time. Recurrence T(n)=2T(n/2)+O(n) resolves to O(n log n) — guaranteed, worst-case included. Cost: O(n) auxiliary memory for merging.",
+            "Quick sort picks a pivot, partitions smaller/larger elements around it, recurses on both sides. Average O(n log n) with great constants and in-place partitioning — which is why standard library sorts descend from it — but worst case degrades to O(n²) with adversarial pivots (mitigated by random pivots).",
+            "Key insight worth memorizing: no comparison-based sort can beat O(n log n). Counting/radix sort beat it only by exploiting assumptions about the data (small integer ranges).",
+          ],
+          resources: [
+            { title: "15 sorting algorithms visualized (fascinating + educational)", url: "https://www.youtube.com/watch?v=kPRA0W1kECg", source: "YouTube — Timo Bingmann" },
+            { title: "MIT 6.006 Lecture 3: Insertion Sort & Merge Sort", url: "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-3-insertion-sort-merge-sort/", source: "MIT OpenCourseWare" },
+            { title: "Sorting algorithm animations", url: "https://www.toptal.com/developers/sorting-algorithms", source: "Toptal" },
+          ],
+          practice:
+            "Implement merge sort from scratch (split + merge helper) and verify against your language's built-in sort with random arrays. Then implement quicksort's Lomuto partition alone. Explain out loud where O(log n) comes from in both.",
+          jobMarket:
+            "'Implement merge sort' is a classic junior screen. Real-world: database ORDER BY, log-file ordering, external sorting of datasets bigger than RAM — merge sort's architecture powers them all.",
+        },
+      ],
+    },
+    {
+      slug: "hashing",
+      number: 7,
+      title: "Hashing & Hash Maps",
+      level: "Intermediate",
+      description:
+        "The O(1)-lookup machine behind caches, databases, and half of all medium-difficulty interview solutions.",
+      units: [
+        {
+          slug: "hash-maps-fundamentals",
+          title: "Hash Maps: How O(1) Lookup Actually Works",
+          summary: "Hash functions, buckets, collisions — and the counting pattern that solves dozens of problems.",
+          explainer: [
+            "A hash map converts a key into an array index via a hash function, then stores the value at that index. Compute index → jump straight to it: O(1) average lookup.",
+            "Collisions (two keys → same index) are inevitable, handled by chaining (list per bucket) or open addressing (probe next free slot). This explains real quirks: bad hash functions degrade maps to O(n), keys must be immutable.",
+            "The most reusable interview pattern is COUNTING: scan while recording counts or seen-flags in a map, making each dupe/pair/anagram check O(1). Two Sum drops from O(n²) brute force to one-pass O(n).",
+            "Trade-off, always: O(n) extra memory buys time. Stating that trade-off explicitly is interview gold.",
+          ],
+          resources: [
+            { title: "Hash Table visualization tool", url: "https://www.cs.usfca.edu/~galles/visualization/OpenHash.html", source: "USF Interactive Visualizations" },
+            { title: "Two Sum (LeetCode #1) — the most famous problem ever", url: "https://leetcode.com/problems/two-sum/", source: "LeetCode" },
+            { title: "Hash tables chapter — free textbook", url: "https://runestone.academy/ns/books/published/pythonds/SortSearch/Hashing.html", source: "Runestone Academy" },
+          ],
+          practice:
+            "Solve: (1) Two Sum (#1) one-pass with a map; (2) Group Anagrams (#49) — hint: design a canonical key per word; (3) Contains Duplicate (#217). For each state time AND space complexity and what the map stored.",
+          jobMarket:
+            "Database indexes, Redis/Memcached caches, DNS resolution, dedupe pipelines — hash maps at scale. In interviews 'can we use a hash map?' should be your first reflex on almost any array/string question.",
+        },
+      ],
+    },
+    {
+      slug: "trees-and-bsts",
+      number: 8,
+      title: "Trees & Binary Search Trees",
+      level: "Advanced",
+      description:
+        "Hierarchical data everywhere — file systems, the DOM, org charts, database indexes. Recursion's natural home.",
+      units: [
+        {
+          slug: "tree-traversals",
+          title: "Tree Basics & Traversals (preorder / inorder / postorder + BFS)",
+          summary: "Terminology, three-line recursive DFS traversals, and level-order with a queue.",
+          explainer: [
+            "A tree is nodes with parent-child edges; binary trees allow max two children per node. Get fluent in depth/height/leaf vocabulary early — interviewers use it rapid-fire.",
+            "Depth-first traversal comes in three flavors defined by WHEN you visit the node: preorder (node first — copying trees), inorder (left-node-right — prints BSTs SORTED!), postorder (children first — deletions, child-dependent values). Each is a three-line recursion.",
+            "Breadth-first (level-order) uses a QUEUE: dequeue a node, enqueue its children, layer by layer. Minimum-depth and right-side-view questions are BFS in disguise.",
+            "Meta-skill: nearly every tree problem is 'traverse, doing X at each node' plus bookkeeping. Whether you need children's results before the parent's decides pre/in/post for you.",
+          ],
+          resources: [
+            { title: "Binary Search Tree visualization tool", url: "https://www.cs.usfca.edu/~galles/visualization/BST.html", source: "USF Interactive Visualizations" },
+            { title: "Binary Tree Inorder Traversal (LeetCode #94)", url: "https://leetcode.com/problems/binary-tree-inorder-traversal/", source: "LeetCode" },
+            { title: "Trees chapter — free textbook", url: "https://runestone.academy/ns/books/published/pythonds/Trees/toctree.html", source: "Runestone Academy" },
+          ],
+          practice:
+            "Insert [50,30,70,20,40,60,80] into your own BST class. Implement all three DFS traversals + level-order with a queue; predict each output BY HAND before running. Your inorder must come out sorted — that proves you understood BSTs.",
+          jobMarket:
+            "DOM trees (React components!), file explorers, JSON editors, org charts, B-tree database indexes. Tree traversal appears in roughly half of all technical screens.",
+        },
+        {
+          slug: "bst-properties-and-balancing",
+          title: "BST Properties & Why Balancing Matters",
+          summary: "O(log n) is only guaranteed when balanced — which is why AVL / Red-Black / B-trees exist.",
+          explainer: [
+            "A Binary Search Tree enforces order: left subtree < node < right subtree. Search navigates like a decision tree, eliminating half each step: O(log n)... IF balanced.",
+            "Insert sorted data (1,2,3,...) and the tree degenerates into a linked list: O(n). Self-balancing trees fix this: AVL (strict rebalancing) and Red-Black (looser, cheaper rotations) guarantee O(log n) worst case.",
+            "Real payoff: Red-Black trees power C++ std::map and Java TreeMap; B-trees generalize them for disks where minimizing DISK READS matters most — which is why every serious database index is a B-tree variant.",
+            "Interview-level BST skills: validate a BST (naive neighbor-checking fails — pass min/max bounds down), kth-smallest via inorder, lowest common ancestor.",
+          ],
+          resources: [
+            { title: "AVL Tree visualization", url: "https://www.cs.usfca.edu/~galles/visualization/AVLtree.html", source: "USF Interactive Visualizations" },
+            { title: "Validate Binary Search Tree (LeetCode #98)", url: "https://leetcode.com/problems/validate-binary-search-tree/editorial/", source: "LeetCode" },
+            { title: "Red-Black tree interactive demo", url: "https://www.cs.usfca.edu/~galles/visualization/RedBlack.html", source: "USF Interactive Visualizations" },
+          ],
+          practice:
+            "Solve Validate BST (#98): first build the naive child-comparison version, construct a counterexample that fools it, THEN write the correct min/max-bounds solution. Bonus: Lowest Common Ancestor of a BST (#235).",
+          jobMarket:
+            "For DBAs: B-trees ARE why indexes make WHERE clauses fast while slowing writes. For engineers: ordered maps across standard libraries are balanced BSTs. Being able to explain 'why databases pick B-trees over plain BSTs' is a standout interview answer.",
+        },
+      ],
+    },
+  ],
+};
+
+export const courses: Course[] = [csFundamentals];
+
+export const disciplines = [
+  {
+    slug: "computer-science",
+    name: "Computer Science Fundamentals",
+    icon: "🧠",
+    blurb: "DSA, algorithms, how computers work — the shared backbone of every tech career.",
+    status: "live" as const,
+  },
+  {
+    slug: "software-engineering",
+    name: "Software Engineering",
+    icon: "⚙️",
+    blurb: "Fullstack web development, testing, architecture, clean code.",
+    status: "coming-soon" as const,
+  },
+  {
+    slug: "data-analytics",
+    name: "Data Analytics",
+    icon: "📊",
+    blurb: "SQL, spreadsheets, statistics, Python for analysis, BI tools.",
+    status: "coming-soon" as const,
+  },
+  {
+    slug: "networking-security",
+    name: "Networking & Security",
+    icon: "🌐",
+    blurb: "TCP/IP, subnetting, protocols, security fundamentals.",
+    status: "coming-soon" as const,
+  },
+  {
+    slug: "database-administration",
+    name: "Databases & DBA",
+    icon: "🗄️",
+    blurb: "SQL mastery, normalization, indexing, backups, performance tuning.",
+    status: "coming-soon" as const,
+  },
+];
+
+export function getCourse(slug: string): Course | undefined {
+  return courses.find((c) => c.slug === slug);
+}
+
+export function getUnit(
+  courseSlug: string,
+  unitSlug: string
+): { course: Course; module: Module; unit: Unit } | undefined {
+  const course = getCourse(courseSlug);
+  if (!course) return undefined;
+  for (const mod of course.modules) {
+    const unit = mod.units.find((u) => u.slug === unitSlug);
+    if (unit) return { course, module: mod, unit };
+  }
+  return undefined;
+}
