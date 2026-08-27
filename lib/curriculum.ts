@@ -871,6 +871,104 @@ const dataAnalytics: Course = {
   ],
 };
 
+const networkingSecurity: Course = {
+  slug: "networking-security",
+  title: "Networking & Security",
+  discipline: "Networking & Security",
+  tagline:
+    "How packets actually move — and how attackers (and defenders) think about every layer.",
+  description:
+    "From IP addresses and subnetting to protocols, firewalls and security fundamentals — the shared backbone for network engineers, sysadmins, DevOps and security roles.",
+  standards: [
+    "CompTIA Network+ (N10-008) exam objectives",
+    "CompTIA Security+ (SY0-701) exam objectives",
+    "Computer Networking: A Top-Down Approach (Kurose & Ross)",
+    "OWASP Top Ten & CIS Critical Security Controls",
+  ],
+  modules: [
+    {
+      slug: "networking-fundamentals",
+      number: 1,
+      title: "Networking Fundamentals",
+      level: "Beginner",
+      description:
+        "IP addressing, subnetting and the journey of a packet — the language every infrastructure role speaks.",
+      units: [
+        {
+          slug: "ip-addressing-and-subnetting",
+          title: "IP Addressing & Subnetting",
+          summary:
+            "IPv4 structure, private vs public ranges, CIDR notation and slicing networks with subnet masks.",
+          explainer: [
+            "An IPv4 address is 32 bits written as four octets (192.168.1.10), and every address is really two numbers packed together: the network portion (which neighborhood) and the host portion (which house). The subnet mask is the boundary marker deciding where one ends and the other begins.",
+            "CIDR notation (/24, /16, /27) replaces memorizing mask formats: the number is simply how many leading bits are network. Each borrowed bit doubles the number of subnets and halves the hosts per subnet — the whole skill is bit arithmetic done calmly. A /26 gives 64 addresses, of which 62 are usable (network and broadcast reserved).",
+            "Private ranges (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16) are free to use internally but not routable on the internet — NAT translates them at the edge. Recognizing an address as private/public, loopback (127.0.0.1) or APIPA (169.254.x.x meaning 'DHCP failed') is instant diagnostics.",
+            "IPv6 exists because IPv4's 4.3 billion addresses ran out. Its 128-bit space and hexadecimal shorthand feel alien until you realize the concepts — prefixes instead of masks, link-local instead of APIPA — map one-to-one onto what you already know.",
+          ],
+          resources: [
+            { title: "Practical Networking — Subnetting series", url: "https://www.practicalnetworking.net/series/packet-traveling/packet-traveling/", source: "Practical Networking" },
+            { title: "Subnetting practice questions", url: "https://subnettingpractice.com/", source: "SubnettingPractice.com" },
+          ],
+          practice:
+            "On paper only: given 192.168.10.0/24, carve it into 6 subnets of equal size — write each subnet's network address, usable range and broadcast. Then: does 10.4.7.23/16 belong to the same subnet as 10.4.200.1/16? Finally verify your answers with an online subnet calculator and reconcile any misses.",
+          jobMarket:
+            "Subnetting questions appear in virtually every network, sysadmin and cloud interview — AWS/Azure VPCs are subnets with a dashboard on top. Speed here (2-3 minutes per problem) is a hiring filter.",
+        },
+        {
+          slug: "how-packets-travel",
+          title: "How Packets Travel",
+          summary:
+            "MAC vs IP, ARP, routing, DNS and NAT — following one request across the internet.",
+          explainer: [
+            "Two addresses cooperate on every hop: MAC addresses deliver frames between directly-connected devices (change at every hop), IP addresses identify the endpoints end-to-end (never change). ARP bridges the two: 'who has 192.168.1.1? tell me your MAC' — resolved before any packet leaves your machine.",
+            "Routing is hop-by-hop decision-making: each router reads the destination IP, consults its routing table (longest prefix match wins), and forwards toward the next hop. Default gateway is simply 'the router to ask when the destination isn't in my subnet'.",
+            "DNS translates names to addresses through a hierarchy: resolver cache → local DNS → root → TLD → authoritative. TTL caching explains both why lookups are fast and why DNS changes propagate slowly.",
+            "NAT lets a household or office share one public IP: the router rewrites source ports and remembers the mapping, so reply packets find their way back. It's also why you can't easily host a server from home without port forwarding.",
+          ],
+          resources: [
+            { title: "Computer Networking: A Top-Down Approach (companion site)", url: "https://gaia.cs.umass.edu/kurose_ross/ppt.php", source: "Kurose & Ross" },
+            { title: "Networking video series", url: "https://www.youtube.com/playlist?list=PLIFyRwBY_4bRLmKfP1vnZAQati8EFLUv4", source: "Practical Networking (YouTube)" },
+          ],
+          practice:
+            "On your own machine: run ipconfig /ifconfig and identify each field (IP, mask, gateway, DNS). Then trace one real web request — nslookup the domain, tracert to it, and explain every hop category (your router, ISP, backbone, destination). Bonus: run arp -a and explain each entry.",
+          jobMarket:
+            "'Walk me through what happens when a packet leaves your laptop' is a standard sysadmin/network interview opener. Troubleshooting L1-L3 (cable → IP → DNS → gateway) systematically is the daily workflow of NOC and support roles.",
+        },
+      ],
+    },
+    {
+      slug: "protocols-and-services",
+      number: 2,
+      title: "Protocols & Services",
+      level: "Beginner",
+      description:
+        "TCP/UDP, the ports that run the internet, DHCP, and reading traffic with real tools.",
+      units: [
+        {
+          slug: "tcp-udp-and-ports",
+          title: "TCP, UDP & Ports",
+          summary:
+            "Reliable vs fire-and-forget transport, the handshake, and how port numbers multiplex connections.",
+          explainer: [
+            "TCP gives you reliability: the three-way handshake (SYN → SYN-ACK → ACK) opens a connection, sequence numbers detect loss, retransmissions repair it. UDP gives you speed and simplicity: fire packets, hope they arrive — perfect for video calls, gaming and DNS lookups where a late packet is worse than a lost one.",
+            "Ports let one machine run thousands of conversations at once: the 4-tuple (source IP, source port, dest IP, dest port) uniquely identifies each connection. Well-known ports are vocabulary: 80/443 web, 22 SSH, 53 DNS, 3389 RDP, 3306 MySQL, 5432 Postgres.",
+            "Connection states are diagnostic gold: SYN_SENT means you're waiting for a reply (firewall on the far side?), TIME_WAIT piles up after bursts of short connections, CLOSE_WAIT stuck forever usually means your application forgot to close a socket.",
+            "Encapsulation is the story arc of every byte: data → TCP segment → IP packet → Ethernet frame, with each layer adding then stripping its header. Understanding this stack is what makes packet captures readable.",
+          ],
+          resources: [
+            { title: "Wireshark official documentation", url: "https://www.wireshark.org/docs/", source: "Wireshark Foundation" },
+            { title: "UDP vs TCP video explanation", url: "https://www.youtube.com/watch?v=x3ZO4clLoDc", source: "PowerCert Animated Videos" },
+          ],
+          practice:
+            "Capture your own traffic with Wireshark: visit a website and find the full TCP handshake, one HTTP request (or TLS ClientHello if HTTPS), and DNS query. Filter with tcp.port == 443 and dns. Then open a terminal, run netstat -an, and identify one ESTABLISHED connection end-to-end.",
+          jobMarket:
+            "Wireshark literacy and port knowledge are listed directly in NOC, network engineer and security analyst postings. 'Which tool would you use to prove the app server is receiving packets?' — capture-based answers impress.",
+        },
+      ],
+    },
+  ],
+};
+
 export const courses: Course[] = [csFundamentals, softwareEngineering, dataAnalytics];
 
 export const disciplines = [
