@@ -47,8 +47,12 @@ export default function RootLayout({
               <Link href="/courses" className="hover:text-primary-600">
                 Courses
               </Link>
-              <span className="text-primary-300">Trends</span>
-              <span className="text-primary-300">Community</span>
+              <Link href="/trends" className="hover:text-primary-600">
+                Trends
+              </Link>
+              <Link href="/community" className="hover:text-primary-600">
+                Community
+              </Link>
               <AuthButton />
             </nav>
           </div>
