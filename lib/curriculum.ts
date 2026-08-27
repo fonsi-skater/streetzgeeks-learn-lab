@@ -964,6 +964,108 @@ const networkingSecurity: Course = {
           jobMarket:
             "Wireshark literacy and port knowledge are listed directly in NOC, network engineer and security analyst postings. 'Which tool would you use to prove the app server is receiving packets?' — capture-based answers impress.",
         },
+        {
+          slug: "dhcp-dns-and-core-services",
+          title: "DHCP, DNS & Core Services",
+          summary:
+            "The services that make networks self-configuring and human-usable — and what breaks when they fail.",
+          explainer: [
+            "DHCP hands out identity: a new device broadcasts a discover, a server offers an IP + mask + gateway + DNS (the 'lease'), and the device accepts. When troubleshooting starts with 'no internet', the first question is always 'did DHCP give you a valid address — or a 169.254 APIPA self-assignment?'",
+            "DNS deserves respect proportional to its invisibility: records (A, AAAA, CNAME, MX, TXT) form a distributed database, and every lookup walks a hierarchy with caching at each level. Most 'the site is down' tickets are actually 'DNS is pointing at the old server until TTL expires'.",
+            "Running these services teaches the universal pattern of infrastructure: a config file declaring behavior, a daemon consuming it, logs proving what happened, and ports that must be reachable. Whether the daemon is nginx, DNS or DHCP, the debugging rhythm is identical.",
+            "Time (NTP) is the quiet dependency: certificates validate against clock skew, logs correlate by timestamp, databases order by it. One drift-skewed server can poison an entire investigation.",
+          ],
+          resources: [
+            { title: "Cloudflare — What is DNS?", url: "https://www.cloudflare.com/learning/dns/what-is-dns/", source: "Cloudflare Learning Center" },
+            { title: "RFC 2131 — Dynamic Host Configuration Protocol", url: "https://datatracker.ietf.org/doc/html/rfc2131", source: "IETF" },
+          ],
+          practice:
+            "Set up a home-lab VM (VirtualBox/Proxmox): configure a static IP manually, then run a DHCP server for a second VM and confirm it leases correctly. Point one VM at a custom DNS server and create an A-record for a fake domain — then dig/nslookup it and trace which server answered.",
+          jobMarket:
+            "Home-lab evidence of running real services dominates IT-support and junior sysadmin interviews. 'Tell me about something you broke and fixed' answered with your own DHCP/DNS stories beats certifications alone.",
+        },
+      ],
+    },
+    {
+      slug: "security-fundamentals",
+      number: 3,
+      title: "Security Fundamentals",
+      level: "Intermediate",
+      description:
+        "Thinking like an attacker: the CIA triad, firewalls, encryption, common attacks and layered defense.",
+      units: [
+        {
+          slug: "cia-triad-and-threat-modeling",
+          title: "The CIA Triad & Threat Modeling",
+          summary:
+            "Confidentiality, integrity, availability — and asking 'who would want what, and how?' before designing defenses.",
+          explainer: [
+            "Every security control serves one or more of three goals: confidentiality (only authorized eyes), integrity (data isn't silently altered), availability (systems answer when needed). Naming which leg an attack breaks turns vague worry into engineering: ransomware is an availability attack, a database leak is confidentiality, a tampered invoice is integrity.",
+            "Threat modeling is the professional habit: identify assets worth stealing, enumerate who might want them (external criminals, insiders, competitors, opportunists), list entry points, then prioritize defenses by likelihood × impact. Security without this is buying random locks for random doors.",
+            "Authentication (who you are), authorization (what you may do) and accounting (what you did) — the AAA triple — structure every access system. Passwords prove identity badly on their own, which is why MFA (something you have/are in addition to something you know) is the single highest-value upgrade in most orgs.",
+            "The weakest link is reliably human: phishing outperforms technical exploits because it's cheaper. Security awareness, least-privilege access and audit trails are controls every bit as technical as firewalls — they just target the wetware layer.",
+          ],
+          resources: [
+            { title: "OWASP Top Ten", url: "https://owasp.org/www-project-top-ten/", source: "OWASP Foundation" },
+            { title: "CIS Critical Security Controls", url: "https://www.cisecurity.org/controls", source: "Center for Internet Security" },
+          ],
+          practice:
+            "Threat-model something you own: your home network or a small web app you've built. Write one page — assets, adversaries, entry points, existing controls, top 5 risks ranked, and one concrete mitigation per risk. Reuse this document in interviews; it demonstrates security thinking better than any buzzword list.",
+          jobMarket:
+            "Security interviews open with frameworks, not tools: 'how would you secure X?' Reward goes to candidates who start with assets and adversaries rather than jumping to product names. Security+ covers exactly this vocabulary.",
+        },
+        {
+          slug: "firewalls-encryption-vpn",
+          title: "Firewalls, Encryption & VPNs",
+          summary:
+            "Filtering traffic, symmetric vs asymmetric crypto, TLS in motion, and tunneling into private networks.",
+          explainer: [
+            "Firewalls enforce policy at boundaries: packet filters decide by IP/port, stateful firewalls track whole connections, and modern 'next-gen' boxes add application awareness. The universal rules hold regardless of generation: default-deny inbound, allow only what a documented service needs, log everything else.",
+            "Symmetric encryption (AES) is fast but requires sharing a secret; asymmetric (RSA/ECC) solves sharing via keypairs but is slow. Every secure protocol, TLS included, is the hybrid: asymmetric handshake to agree on a session key, symmetric bulk encryption after.",
+            "TLS is asymmetric crypto plus identity proof: certificates chain to trusted authorities, so 'https' means (1) encrypted, (2) you're really talking to who the name claims, (3) tamper-evident. Expired/mismatched certificates should halt you, not be clicked through.",
+            "VPNs are tunnels with policies: traffic is encrypted and routed so remote devices behave as if inside the private network. WireGuard's lesson is that modern crypto can be simpler and faster — but a VPN is only as trustworthy as the devices hanging off its far end.",
+          ],
+          resources: [
+            { title: "Cloudflare — What is TLS?", url: "https://www.cloudflare.com/learning/ssl/transport-layer-security-tls/", source: "Cloudflare Learning Center" },
+            { title: "Computerphile — Public Key Cryptography", url: "https://www.youtube.com/watch?v=GSIDS_lvRv4", source: "Computerphile" },
+          ],
+          practice:
+            "Inspect TLS hands-on: use your browser DevTools or openssl s_client -connect example.com:443 to view a real certificate — issuer, validity, SANs, cipher suite. Then configure a host firewall (ufw/Windows Firewall) to allow only ports 22/80/443 and prove with nmap scans that everything else is filtered.",
+          jobMarket:
+            "Directly testable in interviews: explain the TLS handshake, read a certificate, write a firewall rule. Cloud security roles add 'how would you segment a VPC?' — same concepts, different nouns. Security+ content maps here nearly one-to-one.",
+        },
+        {
+          slug: "common-attacks-and-defense-in-depth",
+          title: "Common Attacks & Defense in Depth",
+          summary:
+            "How real breaches actually happen — and layering controls so no single failure is fatal.",
+          explainer: [
+            "The greatest hits haven't changed in a decade: phishing for credentials, unpatched known vulnerabilities, SQL injection, misconfigured cloud storage, and credential stuffing against reused passwords. Defenders who internalize this list stop optimizing for movie-hacker scenarios.",
+            "Injection in one lesson: user input is data until sloppy code treats it as instructions (SQL, shell, HTML). Parameterized queries and output encoding neutralize the entire class — which is why the OWASP Top Ten still opens with it.",
+            "Defense in depth accepts breach as an assumption and layers costs in the attacker's path: patching and MFA outside, least-privilege and segmentation inside, encryption at rest beneath, immutable backups and monitoring behind. Each layer converts 'company-ending incident' into 'Tuesday afternoon'.",
+            "Detection matters as much as prevention: centralized logs, alerts on anomalies, and a practiced incident response plan ('who do we call in the first 15 minutes?') decide whether intrusions become headlines or footnotes. Backups only count if you have tested a restore.",
+          ],
+          resources: [
+            { title: "TryHackMe — learning paths", url: "https://tryhackme.com/", source: "TryHackMe" },
+            { title: "OverTheWire: Bandit wargame", url: "https://overthewire.org/wargames/bandit/", source: "OverTheWire" },
+          ],
+          practice:
+            "Play your first 10 Bandit levels (SSH, Linux basics, permissions, hidden files) — they teach attacker-style thinking on real systems. Then audit one of your own projects: run an nmap scan against it, check for default credentials, confirm dependencies are patched, and write down every finding with severity.",
+          jobMarket:
+            "Hands-on platforms (TryHackMe/HTB ranks) are now commonly listed in junior security analyst postings — an active profile is portfolio evidence. The attack-pattern vocabulary here maps directly to SOC analyst daily triage work.",
+        },
+      ],
+    },
+  ],
+};
+
+export const courses: Course[] = [csFundamentals, softwareEngineering, dataAnalytics];
+      ],
+    },
+  ],
+};
+
+export const courses: Course[] = [csFundamentals, softwareEngineering, dataAnalytics];
       ],
     },
   ],
