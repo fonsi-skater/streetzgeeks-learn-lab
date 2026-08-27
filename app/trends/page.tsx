@@ -129,8 +129,8 @@ export default function TrendsPage() {
           Tech <span className="text-primary-600">Trends</span>
         </h1>
         <p className="mx-auto mt-3 max-w-2xl text-lg text-navy-700">
-          What's actually moving in the job market right now — filtered for
-          learners, not hype. Updated as the landscape shifts.
+          What&apos;s actually moving in the job market right now — filtered
+          for learners, not hype. Updated as the landscape shifts.
         </p>
       </header>
 
