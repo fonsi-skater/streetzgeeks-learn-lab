@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import Image from "next/image";
 import Link from "next/link";
 import { AuthButton } from "@/components/Auth";
 import "./globals.css";
@@ -28,9 +29,19 @@ export default function RootLayout({
       <body className="bg-mist text-navy-900 min-h-screen flex flex-col antialiased">
         <header className="border-b border-primary-100 bg-white/80 backdrop-blur sticky top-0 z-10">
           <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-            <Link href="/" className="text-lg font-extrabold tracking-tight">
-              🛸 Streetzgeeks{" "}
-              <span className="text-primary-600">Learn Lab</span>
+            <Link href="/" className="flex items-center gap-2.5">
+              <Image
+                src="/logo.jpg"
+                alt="Streetzgeeks Learn Lab logo"
+                width={40}
+                height={40}
+                className="rounded-lg"
+                priority
+              />
+              <span className="text-lg font-extrabold tracking-tight">
+                Streetzgeeks{" "}
+                <span className="text-primary-600">Learn Lab</span>
+              </span>
             </Link>
             <nav className="flex items-center gap-4 text-sm font-medium text-navy-700">
               <Link href="/courses" className="hover:text-primary-600">

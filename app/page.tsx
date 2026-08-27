@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { courses, disciplines } from "@/lib/curriculum";
 
@@ -6,6 +7,14 @@ export default function Home() {
     <div className="mx-auto max-w-6xl px-4 py-12">
       {/* Hero */}
       <section className="mb-14 text-center">
+        <Image
+          src="/logo.jpg"
+          alt="Streetzgeeks Learn Lab logo"
+          width={140}
+          height={140}
+          className="mx-auto mb-6 rounded-2xl shadow-sm"
+          priority
+        />
         <h1 className="text-4xl font-black tracking-tight sm:text-5xl">
           Learn tech the <span className="text-primary-600">street</span> way.
           <br />
