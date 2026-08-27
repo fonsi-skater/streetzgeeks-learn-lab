@@ -1,7 +1,10 @@
 import Link from "next/link";
-import { getCourse } from "@/lib/curriculum";
+import { notFound } from "next/navigation";
+import { courses, getCourse } from "@/lib/curriculum";
 
-export const metadata = { title: "Computer Science Fundamentals" };
+export function generateStaticParams() {
+  return courses.map((c) => ({ slug: c.slug }));
+}
 
 const levelStyles: Record<string, string> = {
   Beginner: "bg-calm-greenbg text-calm-green border border-calm-greenline",
@@ -9,16 +12,22 @@ const levelStyles: Record<string, string> = {
   Advanced: "bg-calm-purplebg text-calm-purple",
 };
 
-export default function TrackPage() {
-  const course = getCourse("cs-fundamentals");
-  if (!course) return null;
+export default function CoursePage({
+  params,
+}: {
+  params: { slug: string };
+}) {
+  const course = getCourse(params.slug);
+  if (!course) notFound();
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
       <p className="text-sm font-semibold uppercase tracking-wide text-primary-600">
         {course.discipline}
       </p>
-      <h1 className="mt-1 text-3xl font-black sm:text-4xl text-navy-900">{course.title}</h1>
+      <h1 className="mt-1 text-3xl font-black text-navy-900 sm:text-4xl">
+        {course.title}
+      </h1>
       <p className="mt-2 text-lg text-navy-700">{course.description}</p>
 
       <div className="mt-4 rounded-xl border border-primary-100 bg-white p-4 text-sm text-navy-700">
@@ -47,7 +56,7 @@ export default function TrackPage() {
               {mod.units.map((unit) => (
                 <li key={unit.slug}>
                   <Link
-                    href={`/cs-fundamentals/${unit.slug}`}
+                    href={`/courses/${course.slug}/${unit.slug}`}
                     className="block rounded-lg border border-primary-100 bg-white p-4 transition hover:border-primary-300 hover:shadow-sm"
                   >
                     <span className="font-semibold text-navy-900">{unit.title}</span>
@@ -59,12 +68,6 @@ export default function TrackPage() {
           </section>
         ))}
       </div>
-
-      <p className="mt-12 rounded-xl border border-dashed border-calm-sandline bg-calm-sandbg p-4 text-center text-sm text-calm-sand">
-        Coming next: Heaps &amp; Priority Queues, Graphs (BFS/DFS), Dynamic
-        Programming, and a final Interview Patterns capstone module. New modules
-        ship every release.
-      </p>
     </div>
   );
 }

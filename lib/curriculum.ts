@@ -451,7 +451,218 @@ const csFundamentals: Course = {
   ],
 };
 
-export const courses: Course[] = [csFundamentals];
+const softwareEngineering: Course = {
+  slug: "software-engineering",
+  title: "Software Engineering",
+  discipline: "Software Engineering",
+  tagline:
+    "From static pages to deployed fullstack apps — and looking professional doing it.",
+  description:
+    "The modern fullstack path: how the web actually works, version control and team collaboration, then building real applications with today's industry-standard tools.",
+  standards: [
+    "ACM/IEEE CS2013 Curriculum Guidelines (SE knowledge areas)",
+    "MDN Web Docs Learning Area",
+    "The Odin Project curriculum",
+    "roadmap.sh Full Stack Developer roadmap",
+  ],
+  modules: [
+    {
+      slug: "how-the-web-works",
+      number: 1,
+      title: "How the Web Works",
+      level: "Beginner",
+      description:
+        "Browsers, servers, DNS, HTTP requests and responses — the moving parts behind every website you've ever visited.",
+      units: [
+        {
+          slug: "clients-servers-and-http",
+          title: "Clients, Servers & HTTP",
+          summary:
+            "What happens between typing a URL and seeing a page: requests, responses, headers and status codes.",
+          explainer: [
+            "Every website interaction is a conversation between two programs: your browser (the client) asks for something, and a server somewhere answers. HTTP is simply the language they agree to speak — plain-text requests like 'GET /about' and responses carrying either data or an error.",
+            "Each response carries a status code summarizing the outcome: 200 means success, 301 means 'moved permanently', 404 means 'nothing lives here', 500 means the server crashed handling you. Reading these instantly tells you which side broke — invaluable when debugging.",
+            "DNS is the internet's phone book: before any request, the browser translates 'example.com' into an IP address. Caching happens at many layers (browser, OS, ISP) which is why freshly-updated DNS records sometimes take hours to reach everyone.",
+            "HTTPS wraps the whole conversation in TLS encryption, so anyone snooping the network sees noise instead of passwords. It's non-negotiable today — browsers flag plain HTTP sites as 'Not secure'.",
+          ],
+          resources: [
+            { title: "MDN — How the Web Works", url: "https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/How_the_Web_works", source: "MDN Web Docs" },
+            { title: "What happens when you type google.com into your browser", url: "https://github.com/alex/what-happens-when#readme", source: "GitHub (alex/what-happens-when)" },
+          ],
+          practice:
+            "Open your browser DevTools → Network tab, visit three websites, and inspect the requests. Find: one request returning 200, one 304 (cached), and try fetching a made-up URL on a real site to see the 404. Then write down, from memory, the full journey of a URL keystroke to rendered page.",
+          jobMarket:
+            "'Explain what happens when you type a URL' is one of the most common interview warm-ups for web roles. Frontend developers live in the Network tab daily; backend engineers design the responses those tabs show.",
+        },
+        {
+          slug: "html-css-foundations",
+          title: "HTML & CSS Foundations",
+          summary:
+            "Structure vs. presentation: semantic markup, the box model, flexbox/grid layouts that don't fall apart.",
+          explainer: [
+            "HTML describes meaning, not looks. Choosing tags by semantics (<nav>, <article>, <button> over <div onclick>) gives you accessibility, SEO and screen-reader support essentially for free.",
+            "CSS applies styles through selectors, but the hard part isn't syntax — it's specificity and the cascade, the rules deciding which competing rule wins. Debugging 'why won't this style apply?' is almost always a specificity answer.",
+            "Everything on a page is a rectangular box: margin outside, border, padding inside, content at center. Mastering this box model plus Flexbox (one-dimensional layouts) and Grid (two-dimensional layouts) covers virtually every production UI.",
+            "Responsive design means laying out fluidly so the same page works from a phone to a 4K monitor — relative units, media queries, and mobile-first thinking rather than shrinking desktop designs.",
+          ],
+          resources: [
+            { title: "MDN Learn: Structuring content with HTML", url: "https://developer.mozilla.org/en-US/docs/Learn/HTML", source: "MDN Web Docs" },
+            { title: "Flexbox Froggy (game)", url: "https://flexboxfroggy.com/", source: "Codepip" },
+            { title: "CSS Grid Garden (game)", url: "https://cssgridgarden.com/", source: "Codepip" },
+          ],
+          practice:
+            "Recreate a social-media post card (avatar, name, timestamp, text, like/share buttons) using semantic HTML. Then rebuild it responsive: single column on mobile, card row on desktop — using Flexbox or Grid only, no floats. Validate: does it survive 320px width?",
+          jobMarket:
+            "This is table stakes for every frontend interview. Expect questions on box model, position values, and 'how would you build this component?' Figma-to-code exercises are the standard practical round.",
+        },
+        {
+          slug: "javascript-that-matters",
+          title: "JavaScript That Matters",
+          summary:
+            "Values, functions, closures, and the event loop — plus DOM manipulation and async flows.",
+          explainer: [
+            "JavaScript runs the logic of the web: it receives events (clicks, keypresses, network responses), updates the DOM, and orchestrates asynchronous work. Its single-threaded event loop model means long-running work blocks everything — hence callbacks, promises and async/await to keep things flowing without threads.",
+            "Closures are functions remembering the environment where they were created. They're everywhere in JS: event handlers capturing state, module patterns, React hooks — understanding them removes most 'why is my variable undefined?' confusion.",
+            "Async/await is syntactic sugar over promises, letting asynchronous code read sequentially. But the underlying rule stays: await something slow, and the rest of your code continues via the event loop microtask queue.",
+            "Modern development uses ES modules, const/let, destructuring and arrow functions as baseline literacy — reading framework docs assumes all of it fluently.",
+          ],
+          resources: [
+            { title: "JavaScript.info — The Modern JavaScript Tutorial", url: "https://javascript.info/", source: "javascript.info" },
+            { title: "Eloquent JavaScript (free book)", url: "https://eloquentjavascript.net/", source: "Marijn Haverbeke" },
+            { title: "What the heck is the event loop anyway?", url: "https://www.youtube.com/watch?v=8aGhZQkoFbQ", source: "JSConf (Philip Roberts)" },
+          ],
+          practice:
+            "Build a tiny counter + fetch display: click buttons incrementing a counter saved in localStorage, and a button that fetches JSON from https://jsonplaceholder.typicode.com/users and renders names as list items — handling loading, error and empty states deliberately.",
+          jobMarket:
+            "Framework interviews still test vanilla JS hardest: promises vs callbacks, debounce/throttle implementations, closures in loops. Frameworks change yearly; this layer is your transferable foundation.",
+        },
+      ],
+    },
+    {
+      slug: "git-and-collaboration",
+      number: 2,
+      title: "Git & Team Collaboration",
+      level: "Beginner",
+      description:
+        "Version control as a team sport: branching, pull requests, review culture, and recovering from disasters.",
+      units: [
+        {
+          slug: "git-essentials",
+          title: "Git Essentials",
+          summary:
+            "Commits as snapshots, branches as cheap pointers, merge vs rebase — the mental model, not command memorization.",
+          explainer: [
+            "Git stores snapshots, not diffs: every commit is a full picture of your project, linked to its parent. This makes branches nearly free — just pointers to commits — which is why Git encourages branching constantly, unlike older systems where it was expensive.",
+            "The staging area is what separates pros from beginners: you add specific hunks, compose them into meaningful commits, then commit. 'git add -p' lets you split messy working trees into clean logical commits reviewers will thank you for.",
+            "Merge preserves history as-is, weaving two lines together; rebase rewrites your branch onto another tip, producing linear history. Rule of thumb: rebase your own unshared branches freely, never rewrite commits others may have pulled.",
+            "The reflog is your safety net — almost nothing in Git is truly lost. Detached HEAD, force-pushed branches, botched rebases: they remain recoverable until garbage collection expires them.",
+          ],
+          resources: [
+            { title: "Pro Git (free official book)", url: "https://git-scm.com/book/en/v2", source: "git-scm.com" },
+            { title: "Learn Git Branching (interactive)", url: "https://learngitbranching.js.org/", source: "Peter Cottle" },
+          ],
+          practice:
+            "Create a repo, make commits, branch 'feature', diverge both histories, then resolve a merge conflict on purpose (edit the same line in both places). Now redo the exercise with rebase. Finally: run 'git reflog', force-reset away a commit, and recover it — prove to yourself nothing is ever gone.",
+          jobMarket:
+            "Every engineering job screens for Git fluency — PR descriptions, clean history, conflict resolution are daily work. 'Have you ever recovered a lost commit?' answers separate people who use Git from people who understand it.",
+        },
+        {
+          slug: "pull-requests-code-review",
+          title: "Pull Requests & Code Review",
+          summary:
+            "Small PRs, clear descriptions, reviewing with empathy — how professional teams actually ship.",
+          explainer: [
+            "A pull request is more than 'merge my code' — it's a proposal with context: what problem this solves, why this approach, how it was tested. Small PRs (roughly under 400 changed lines) get reviewed properly; giant ones get rubber stamps.",
+            "Good review comments critique code, not people: 'this function duplicates logic above, could we extract it?' beats 'bad code.' Authors respond by discussion or follow-up commits, not defensiveness. Teams thrive or drown by this culture alone.",
+            "CI pipelines (GitHub Actions and friends) run tests and linters on every PR automatically — humans spend attention on design and correctness while machines catch regressions and style drift.",
+            "Conventional commits and PR templates seem bureaucratic until you need to find which release introduced a bug — structured history turns archaeology into search.",
+          ],
+          resources: [
+            { title: "Google's Code Review Guidelines", url: "https://google.github.io/eng-practices/review/", source: "Google eng-practices" },
+            { title: "GitHub Flow (branching model)", url: "https://docs.github.com/en/get-started/using-github-flow", source: "GitHub Docs" },
+          ],
+          practice:
+            "Open-source contribution sprint: find a small issue ('good first issue' label) in a repo you use, fork, branch, fix, open a real PR with description and screenshots. Going through maintainer review teaches more than ten simulated PRs with yourself.",
+          jobMarket:
+            "Interviewers frequently ask about your review process — a strong answer covers atomic commits, self-review before requesting others, and how you disagree respectfully about architecture. It signals team-readiness beyond raw coding skill.",
+        },
+      ],
+    },
+    {
+      slug: "building-real-applications",
+      number: 3,
+      title: "Building Real Applications",
+      level: "Intermediate",
+      description:
+        "React components, APIs, databases, auth and deployment — assembling the pieces into something users touch.",
+      units: [
+        {
+          slug: "component-thinking-react",
+          title: "Component Thinking (React)",
+          summary:
+            "Breaking UIs into reusable components, state ownership, and why lifting state up fixes half your bugs.",
+          explainer: [
+            "Components are functions from data to UI. The craft is decomposition: modal dialogs, form fields, list rows — each becomes a component with props as inputs. Reuse emerges naturally when components take data in and render, rather than reaching around.",
+            "State management starts simple: local useState for owned data; lift to the closest common parent when siblings need sharing. Context solves threading props deep. Reach for global stores only when prop-drilling genuinely hurts — premature globalizing creates worse tangles than drilling.",
+            "Rendering flows downward; data changes flow upward via callbacks. Once this feels obvious, frameworks stop feeling magical — diffing algorithms, hooks rules and server components all reduce to disciplined versions of this principle.",
+            "Key insight for real apps: derive state instead of syncing copies. If lastName can be computed from fullName, store only the source of truth — duplicate state that must be kept in sync manually is a bug factory.",
+          ],
+          resources: [
+            { title: "React Official Docs — Describing the UI", url: "https://react.dev/learn/describing-the-ui", source: "react.dev" },
+            { title: "Thinking in React", url: "https://react.dev/learn/thinking-in-react", source: "react.dev" },
+          ],
+          practice:
+            "Build a filterable product table from react.dev's example, solo and from scratch: search input, category filter, sortable columns. Deliberately note which component owns each piece of state and why — write your reasoning in comments.",
+          jobMarket:
+            "Frontend interviews are predominantly React-based worldwide: component design, controlled inputs, effect dependencies. 'Take-home: build X with Y' assessments assume exactly this skill set.",
+        },
+        {
+          slug: "apis-databases-auth",
+          title: "APIs, Databases & Auth",
+          summary:
+            "Designing endpoints, modeling data relationally, and session-vs-token authentication done sanely.",
+          explainer: [
+            "REST APIs map resources onto URLs and verbs: GET /tasks reads, POST /tasks creates, PATCH /tasks/:id partially updates. Well-designed APIs are boringly predictable — resource nouns, proper status codes, pagination from day one.",
+            "Relational databases reward upfront modeling: tables, types, foreign keys, indexes. Most query slowness traces to missing indexes; most integrity bugs trace to nullable columns nobody validated. Constraints you declare protect data even against application bugs.",
+            "Authentication answers 'who are you', authorization answers 'may you do this' — conflating them causes breaches. Passwords get hashed with salt (bcrypt/argon2, never plain SHA); sessions live in secure httpOnly cookies so JavaScript never touches tokens directly.",
+            "Server-side enforcement is what counts: hiding a button client-side is UX, protecting the endpoint server-side is security. Every API route checks auth independently, no matter what the frontend thinks.",
+          ],
+          resources: [
+            { title: "Supabase Docs (Postgres + auth)", url: "https://supabase.com/docs", source: "Supabase" },
+            { title: "OWASP Top Ten", url: "https://owasp.org/www-project-top-ten/", source: "OWASP Foundation" },
+          ],
+          practice:
+            "Extend a small task-manager app (yours or Supabase's starter): CRUD endpoints for tasks tied to logged-in users, with Row Level Security so users can only touch their own tasks. Try breaking another user's task via the API — confirm you get blocked server-side.",
+          jobMarket:
+            "Backend/fullstack interviews revolve around API design exercises and 'how would you secure this endpoint?' Understanding RLS/JWT/sessions in depth distinguishes hires who ship safe features unsupervised.",
+        },
+        {
+          slug: "shipping-testing-deploying",
+          title: "Shipping: Testing & Deploying",
+          summary:
+            "Test pyramids that stay useful, CI/CD pipelines, preview deploys, and monitoring what you shipped.",
+          explainer: [
+            "Testing earns its keep when focused: fast unit tests around business logic, integration tests over API + database, a few end-to-end journeys through critical user paths. Inverted pyramids full of brittle E2E tests rot; targeted coverage of money/logic paths survives refactors.",
+            "CI (continuous integration) runs your suite automatically on every push — merges require green. CD takes green builds to production or staging: the machine handles repetitive promotion reliably where tired humans err.",
+            "Modern platforms (Vercel, Netlify, Fly.io) deploy every branch as a preview URL, so reviewers click through features before merging — catching visual and UX bugs automation cannot see.",
+            "Deployment is not the finish line: error tracking, basic metrics and logs tell you what's actually happening after release. Feature flags decouple shipping code from enabling features, giving calm rollouts and instant rollback levers.",
+          ],
+          resources: [
+            { title: "Vitest (testing framework docs)", url: "https://vitest.dev/guide/", source: "VoidZero" },
+            { title: "GitHub Actions Quickstart", url: "https://docs.github.com/en/actions/quickstart", source: "GitHub Docs" },
+            { title: "Practical Test Pyramid", url: "https://martinfowler.com/articles/practical-test-pyramid.html", source: "martinfowler.com" },
+          ],
+          practice:
+            "For your task-manager project: write unit tests for pure functions, one integration test hitting the tasks API with a test DB, and one Playwright/Cypress E2E covering 'login → create task → complete task'. Wire GitHub Actions to run them on push. Deploy the main branch publicly and share the URL.",
+          jobMarket:
+            "'Tell me about your CI setup' appears in nearly every mid-level interview. Evidence that you've personally taken a tested, deployed project with monitoring reads stronger than any listed technology stack.",
+        },
+      ],
+    },
+  ],
+};
+
+export const courses: Course[] = [csFundamentals, softwareEngineering];
 
 export const disciplines = [
   {
@@ -466,7 +677,7 @@ export const disciplines = [
     name: "Software Engineering",
     icon: "⚙️",
     blurb: "Fullstack web development, testing, architecture, clean code.",
-    status: "coming-soon" as const,
+    status: "live" as const,
   },
   {
     slug: "data-analytics",

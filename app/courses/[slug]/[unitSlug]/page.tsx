@@ -1,40 +1,46 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getUnit, courses } from "@/lib/curriculum";
+import { courses, getUnit } from "@/lib/curriculum";
 import { CompleteButton } from "@/components/Progress";
 
 export function generateStaticParams() {
-  const params: { unitSlug: string }[] = [];
+  const params: { slug: string; unitSlug: string }[] = [];
   for (const c of courses) {
     for (const m of c.modules) {
       for (const u of m.units) {
-        params.push({ unitSlug: u.slug });
+        params.push({ slug: c.slug, unitSlug: u.slug });
       }
     }
   }
   return params;
 }
 
+// Legacy progress IDs used "csf" as the course prefix — keep old IDs working.
+function unitIdFor(courseSlug: string, modSlug: string, unitSlug: string) {
+  const prefix = courseSlug === "cs-fundamentals" ? "csf" : courseSlug;
+  return `${prefix}/${modSlug}/${unitSlug}`;
+}
+
 export async function generateMetadata({
   params,
 }: {
-  params: { unitSlug: string };
+  params: { slug: string; unitSlug: string };
 }) {
-  const found = getUnit("cs-fundamentals", params.unitSlug);
+  const found = getUnit(params.slug, params.unitSlug);
   return { title: found ? found.unit.title : "Unit" };
 }
 
 export default function UnitPage({
   params,
 }: {
-  params: { unitSlug: string };
+  params: { slug: string; unitSlug: string };
 }) {
-  const found = getUnit("cs-fundamentals", params.unitSlug);
+  const found = getUnit(params.slug, params.unitSlug);
   if (!found) notFound();
-  const { module: mod, unit } = found;
-  const unitId = `csf/${mod.slug}/${unit.slug}`;
+  const { course, module: mod, unit } = found;
+  const unitId = unitIdFor(course.slug, mod.slug, unit.slug);
 
-  const flat = courses[0].modules.flatMap((m) => m.units);
+  const flat = course.modules.flatMap((m) => m.units);
   const idx = flat.findIndex((u) => u.slug === unit.slug);
   const prev = idx > 0 ? flat[idx - 1] : null;
   const next = idx < flat.length - 1 ? flat[idx + 1] : null;
@@ -42,8 +48,12 @@ export default function UnitPage({
   return (
     <article className="mx-auto max-w-3xl px-4 py-10">
       <nav className="mb-6 text-sm text-navy-700">
-        <Link href="/cs-fundamentals" className="hover:text-primary-600">
-          ← Computer Science Fundamentals
+        <Link href="/courses" className="hover:text-primary-600">
+          Courses
+        </Link>
+        {" / "}
+        <Link href={`/courses/${course.slug}`} className="hover:text-primary-600">
+          {course.title}
         </Link>
         {" / "}
         <span>
@@ -110,7 +120,7 @@ export default function UnitPage({
       <nav className="mt-10 flex justify-between gap-4 text-sm">
         {prev ? (
           <Link
-            href={`/cs-fundamentals/${prev.slug}`}
+            href={`/courses/${course.slug}/${prev.slug}`}
             className="rounded-lg border border-primary-100 bg-white px-4 py-3 hover:border-primary-300"
           >
             ← {prev.title}
@@ -120,7 +130,7 @@ export default function UnitPage({
         )}
         {next ? (
           <Link
-            href={`/cs-fundamentals/${next.slug}`}
+            href={`/courses/${course.slug}/${next.slug}`}
             className="rounded-lg border border-primary-100 bg-white px-4 py-3 text-right hover:border-primary-300"
           >
             {next.title} →

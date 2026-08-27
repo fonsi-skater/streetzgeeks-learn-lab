@@ -33,7 +33,7 @@ export default function RootLayout({
               <span className="text-primary-600">Learn Lab</span>
             </Link>
             <nav className="flex items-center gap-4 text-sm font-medium text-navy-700">
-              <Link href="/cs-fundamentals" className="hover:text-primary-600">
+              <Link href="/courses" className="hover:text-primary-600">
                 Courses
               </Link>
               <span className="text-primary-300">Trends</span>

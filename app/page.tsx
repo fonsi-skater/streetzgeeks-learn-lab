@@ -18,7 +18,7 @@ export default function Home() {
         </p>
         <div className="mt-6 flex justify-center gap-3">
           <Link
-            href="/cs-fundamentals"
+            href="/courses"
             className="rounded-lg bg-primary-600 px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-primary-700"
           >
             Start learning free →
@@ -46,7 +46,7 @@ export default function Home() {
           return live ? (
             <Link
               key={d.slug}
-              href="/cs-fundamentals"
+              href={`/courses/${d.slug}`}
               className="rounded-xl border border-primary-100 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-md"
             >
               {inner}
@@ -81,8 +81,9 @@ export default function Home() {
       </div>
 
       <p className="mt-10 text-center text-sm text-navy-700/60">
-        Currently seeded: {courses[0].title} ({courses[0].modules.length}{" "}
-        modules). More tracks landing soon.
+        Currently seeded:{" "}
+        {courses.map((c) => `${c.title} (${c.modules.length} modules)`).join(" · ")}.
+        More tracks landing soon.
       </p>
     </div>
   );
