@@ -1059,11 +1059,180 @@ const networkingSecurity: Course = {
   ],
 };
 
+const databaseAdmin: Course = {
+  slug: "databases-dba",
+  title: "Databases & DBA",
+  discipline: "Databases & DBA",
+  tagline:
+    "How data is stored, retrieved and kept safe — the craft behind every production system.",
+  description:
+    "From relational modeling and SQL mastery to indexing, backups, replication and performance tuning — the skills behind database administrator, backend engineer and data engineering roles.",
+  standards: [
+    "CMU 15-445 Database Systems (free lectures)",
+    "PostgreSQL official documentation",
+    "Use The Index, Luke (SQL indexing guide)",
+    "Designing Data-Intensive Applications (Kleppmann)",
+  ],
+  modules: [
+    {
+      slug: "relational-foundations",
+      number: 1,
+      title: "Relational Foundations",
+      level: "Beginner",
+      description:
+        "Tables, keys, relationships and normalization — how data is modeled so it stays correct at scale.",
+      units: [
+        {
+          slug: "tables-keys-and-relationships",
+          title: "Tables, Keys & Relationships",
+          summary:
+            "The mental model behind every relational database — and why keys are promises, not just columns.",
+          explainer: [
+            "A relational database is a set of tables where every row is uniquely addressable. The primary key is the promise that one value identifies exactly one row — get this wrong and every downstream join, foreign key and cache quietly corrupts.",
+            "Foreign keys turn 'we hope the data is consistent' into 'the database guarantees it'. A foreign key constraint is cheaper than a bug report, which is why referencing integrity belongs in the schema, not just application code.",
+            "One-to-many, many-to-many and one-to-one cover nearly every real relationship. Many-to-many always becomes a join table — orders/products, students/courses, users/roles. Recognizing the pattern is half of data modeling.",
+            "Normalization (1NF → 3NF) is about giving every fact exactly one home. 'Update anomalies' — changing a customer's address in five rows and missing one — are what un-normalized data costs you.",
+          ],
+          resources: [
+            { title: "CMU 15-445 — Database Systems", url: "https://15445.courses.cs.cmu.edu/", source: "CMU" },
+            { title: "PostgreSQL Tutorial — basics", url: "https://www.postgresqltutorial.com/", source: "PostgreSQLTutorial" },
+          ],
+          practice:
+            "Design a schema for a library system: books, members, loans, fines. Draw every table, pick primary keys, add foreign keys, and resolve the book/author many-to-many with a join table. Then write the CREATE TABLE statements with constraints and run them in a free Postgres instance.",
+          jobMarket:
+            "'Explain your schema decisions' is a standard backend interview question. Candidates who can justify a join table or explain why a FK constraint matters sound like engineers; candidates who guess sound like tutorial-followers.",
+        },
+        {
+          slug: "normalization-and-modeling",
+          title: "Normalization & Data Modeling",
+          summary:
+            "When to split tables, when to denormalize — modeling for both correctness and read speed.",
+          explainer: [
+            "Normal forms are guidelines, not religion. 3NF kills update anomalies; stopping there keeps most OLTP schemas sane. Going further (BCNF and up) has diminishing returns in real systems.",
+            "Denormalization is a deliberate read-speed tradeoff: duplicating data you update rarely to avoid an expensive join you run constantly. Every denormalization needs an answer to 'who keeps the copies in sync?'",
+            "OLTP vs OLAP shapes everything: transactional systems favor normalized rows and fast writes; analytics favors wide, denormalized tables and fast scans. Tools follow the workload — Postgres for OLTP, columnar warehouses for OLAP.",
+            "ER diagrams are communication tools: a box-and-line sketch that lets product, engineering and DBA argue about the same reality before a single migration ships.",
+          ],
+          resources: [
+            { title: "Use The Index, Luke", url: "https://use-the-index-luke.com/", source: "UseTheIndexLuke" },
+            { title: "dbdiagram.io — free ER diagram tool", url: "https://dbdiagram.io/", source: "dbdiagram" },
+          ],
+          practice:
+            "Take your library schema and deliberately denormalize one part (e.g. cache a book's current loan status onto the book row). Document what application logic must now maintain consistency, and what queries got faster. This tradeoff narrative is exactly what senior interviews probe.",
+          jobMarket:
+            "Data modeling appears in DBA, backend and data-engineer interviews alike. Portfolio repos that include a schema diagram plus a written 'normalization decisions' README stand out immediately.",
+        },
+      ],
+    },
+    {
+      slug: "sql-mastery",
+      number: 2,
+      title: "SQL Mastery",
+      level: "Intermediate",
+      description:
+        "Joins, aggregation, window functions and query plans — SQL as a power tool, not a vocabulary test.",
+      units: [
+        {
+          slug: "joins-aggregation-and-sets",
+          title: "Joins, Aggregation & Set Logic",
+          summary:
+            "The queries that answer real business questions — and the NULL traps that break them.",
+          explainer: [
+            "INNER JOIN keeps matching rows; LEFT JOIN keeps everything from the left even without a match. Most 'why is my count wrong?' bugs are a join type chosen by vibes instead of intent.",
+            "NULL is 'unknown', not zero or empty string. NULL never equals anything — including itself — which is why COUNT(column) skips NULLs and why NOT IN with a NULL silently returns nothing.",
+            "GROUP BY collapses rows; every selected column must be either grouped or aggregated. HAVING filters groups after aggregation, WHERE filters rows before — confusing them is a classic beginner error.",
+            "UNION deduplicates, UNION ALL doesn't (and is faster). CTEs (WITH clauses) turn unreadable nested queries into named, ordered steps — readability is a production requirement.",
+          ],
+          resources: [
+            { title: "SQLBolt — interactive lessons", url: "https://sqlbolt.com/", source: "SQLBolt" },
+            { title: "PostgreSQL Exercises", url: "https://pgexercises.com/", source: "PGExercises" },
+          ],
+          practice:
+            "Complete all of pgexercises.com. Then, against your library schema, write: top-5 members by fines owed (with zero-fine members included via LEFT JOIN), monthly loan counts for the past year, and members who borrowed both 'X' and 'Y' but never 'Z'.",
+          jobMarket:
+            "Live SQL screens are near-universal for DBA, analyst and backend roles. Speed on joins + GROUP BY + HAVING under time pressure is a hirable, demonstrable skill.",
+        },
+        {
+          slug: "window-functions-and-plans",
+          title: "Window Functions & Reading Query Plans",
+          summary:
+            "Rankings, running totals and the EXPLAIN output that tells you why a query is slow.",
+          explainer: [
+            "Window functions compute across a set of rows without collapsing them: ROW_NUMBER, RANK, running SUMs, LAG/LEAD for period-over-period comparisons. They replace entire application-side loops with one declarative query.",
+            "PARTITION BY is 'GROUP BY that doesn't squash rows' — ranking products within each category, or each user's latest order, become one-liners. The classic 'top-N per group' interview question is a window function.",
+            "EXPLAIN ANALYZE is the DBA's stethoscope: it shows the actual execution plan — seq scans, index scans, join algorithms, row estimates. Reading a plan turns 'the query is slow' into 'this filter has no index'.",
+            "Row estimate skew (planner expects 10 rows, gets 10 million) usually means stale statistics. ANALYZE/VACUUM are maintenance, not chores — the planner is only as good as the stats it's fed.",
+          ],
+          resources: [
+            { title: "Window Functions — Postgres docs", url: "https://www.postgresql.org/docs/current/tutorial-window.html", source: "PostgreSQL" },
+            { title: "explain.dalibo.com — visualize plans", url: "https://explain.dalibo.com/", source: "Dalibo" },
+          ],
+          practice:
+            "Write a query ranking each member's loans by date using ROW_NUMBER, and one showing running monthly revenue with a window SUM. Then take your slowest query, run EXPLAIN ANALYZE, paste the plan into explain.dalibo.com, and fix the bottleneck (usually a missing index).",
+          jobMarket:
+            "'Walk me through a slow query you fixed' is a favorite senior question. Having a before/after EXPLAIN plan in your portfolio answers it with evidence instead of adjectives.",
+        },
+      ],
+    },
+    {
+      slug: "operations-and-reliability",
+      number: 3,
+      title: "Operations & Reliability",
+      level: "Advanced",
+      description:
+        "Indexes, transactions, backups, replication and tuning — keeping production data safe and fast.",
+      units: [
+        {
+          slug: "indexes-transactions-and-acid",
+          title: "Indexes, Transactions & ACID",
+          summary:
+            "B-trees, isolation levels and why 'it worked in dev' fails under concurrent production load.",
+          explainer: [
+            "An index is a sorted lookup structure (usually a B-tree) that turns a full-table scan into a targeted search. It makes reads faster, writes slightly slower, and costs storage — indexing is a budget, not a default.",
+            "Composite index column order matters enormously: an index on (last_name, first_name) serves queries on last_name, but not on first_name alone. 'Leftmost prefix' is the rule most self-taught developers learn the hard way.",
+            "ACID is the contract: Atomicity (all-or-nothing), Consistency (rules always hold), Isolation (concurrent transactions don't trample each other), Durability (committed data survives crashes). Transactions exist so multi-step changes can't half-happen.",
+            "Isolation levels trade correctness for concurrency: READ COMMITTED is the common default; SERIALIZABLE is safest and slowest; phenomena like dirty reads and phantom reads name exactly what each level lets slide.",
+          ],
+          resources: [
+            { title: "Use The Index, Luke — indexing", url: "https://use-the-index-luke.com/", source: "UseTheIndexLuke" },
+            { title: "CMU 15-445 — Concurrency Control", url: "https://15445.courses.cs.cmu.edu/", source: "CMU" },
+          ],
+          practice:
+            "Deliberately break things: run two concurrent transactions that both decrement the same stock balance without proper isolation and observe the lost update. Then fix it with SELECT ... FOR UPDATE or SERIALIZABLE isolation, and write up what you saw.",
+          jobMarket:
+            "Concurrency bugs are interview gold: questions like 'two users buy the last item simultaneously — what happens?' separate candidates who've operated databases from those who've only queried them.",
+        },
+        {
+          slug: "backup-replication-and-tuning",
+          title: "Backup, Replication & Tuning",
+          summary:
+            "The DBA's real job: assuming failure, and proving your restore works before you need it.",
+          explainer: [
+            "A backup you've never restored is a hope, not a backup. The 3-2-1 rule (three copies, two media, one offsite) plus scheduled restore drills is the difference between an incident and a career-ending event.",
+            "Full, differential and incremental backups trade recovery time against storage. Point-in-time recovery (WAL archiving in Postgres, binlog in MySQL) lets you rewind to 30 seconds before the fat-fingered DROP TABLE.",
+            "Replication serves two masters: high availability (a standby takes over when the primary dies) and read scaling (offload reports to replicas). Async replication risks replication lag — 'I updated it, where did it go?' — and failover always involves data-loss tradeoffs.",
+            "Performance tuning is a loop, not an event: measure (pg_stat_statements, slow query log), fix the biggest offender (index, query rewrite, config), re-measure. Connection pooling (PgBouncer), memory settings and vacuum tuning come after the query-level wins.",
+          ],
+          resources: [
+            { title: "PostgreSQL Backup & Restore docs", url: "https://www.postgresql.org/docs/current/backup.html", source: "PostgreSQL" },
+            { title: "pg_stat_statements — query stats", url: "https://www.postgresql.org/docs/current/pgstatstatements.html", source: "PostgreSQL" },
+          ],
+          practice:
+            "Spin up Postgres in Docker, load sample data (pagila), take a base backup with pg_basebackup, insert new rows, then use PITR to restore to a timestamp between them — proving you recovered the pre-insert state. Script it end-to-end and put it on GitHub.",
+          jobMarket:
+            "Restore drills, replication setups and tuning write-ups are the strongest DBA portfolio pieces that exist — they demonstrate exactly the on-call skills companies pay for, and almost no junior candidates have them.",
+        },
+      ],
+    },
+  ],
+};
+
 export const courses: Course[] = [
   csFundamentals,
   softwareEngineering,
   dataAnalytics,
   networkingSecurity,
+  databaseAdmin,
 ];
 
 export const disciplines = [
@@ -1100,7 +1269,7 @@ export const disciplines = [
     name: "Databases & DBA",
     icon: "🗄️",
     blurb: "SQL mastery, normalization, indexing, backups, performance tuning.",
-    status: "coming-soon" as const,
+    status: "live" as const,
   },
 ];
 
