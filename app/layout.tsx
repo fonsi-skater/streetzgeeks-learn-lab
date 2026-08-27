@@ -25,19 +25,19 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={geistSans.className}>
-      <body className="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
-        <header className="border-b border-slate-200 bg-white sticky top-0 z-10">
+      <body className="bg-mist text-navy-900 min-h-screen flex flex-col antialiased">
+        <header className="border-b border-primary-100 bg-white/80 backdrop-blur sticky top-0 z-10">
           <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
             <Link href="/" className="text-lg font-extrabold tracking-tight">
               🛸 Streetzgeeks{" "}
-              <span className="text-indigo-600">Learn Lab</span>
+              <span className="text-primary-600">Learn Lab</span>
             </Link>
-            <nav className="flex items-center gap-4 text-sm font-medium text-slate-600">
-              <Link href="/cs-fundamentals" className="hover:text-indigo-600">
+            <nav className="flex items-center gap-4 text-sm font-medium text-navy-700">
+              <Link href="/cs-fundamentals" className="hover:text-primary-600">
                 Courses
               </Link>
-              <span className="text-slate-300">Trends</span>
-              <span className="text-slate-300">Community</span>
+              <span className="text-primary-300">Trends</span>
+              <span className="text-primary-300">Community</span>
               <AuthButton />
             </nav>
           </div>
@@ -45,7 +45,7 @@ export default function RootLayout({
 
         <main className="flex-1">{children}</main>
 
-        <footer className="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
+        <footer className="border-t border-primary-100 bg-white py-6 text-center text-xs text-navy-700/70">
           Built by Streetzgeeks · Free forever · Curated from the best open resources on the internet
         </footer>
       </body>

@@ -96,8 +96,8 @@ export function CompleteButton({ unitId }: { unitId: string }) {
       onClick={() => toggle(unitId)}
       className={`rounded-lg px-5 py-2.5 text-sm font-semibold transition ${
         done
-          ? "bg-emerald-500 text-white hover:bg-emerald-600"
-          : "bg-emerald-100 text-emerald-800 hover:bg-emerald-200"
+          ? "bg-calm-green text-white hover:bg-calm-green/90"
+          : "border border-calm-greenline bg-calm-greenbg text-calm-green hover:bg-calm-greenline"
       }`}
     >
       {done ? "✓ Completed" : "Mark as complete"}
