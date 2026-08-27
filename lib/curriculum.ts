@@ -662,7 +662,216 @@ const softwareEngineering: Course = {
   ],
 };
 
-export const courses: Course[] = [csFundamentals, softwareEngineering];
+const dataAnalytics: Course = {
+  slug: "data-analytics",
+  title: "Data Analytics",
+  discipline: "Data Analytics",
+  tagline:
+    "Turn raw data into decisions — spreadsheets, SQL, statistics and Python that employers actually use.",
+  description:
+    "A complete analytics path from your first spreadsheet formula to Python-driven analysis, sequenced from easiest to hardest and grounded in how analysts deliver value in real businesses.",
+  standards: [
+    "Google Data Analytics Professional Certificate syllabus (free audit)",
+    "OpenIntro Statistics textbook",
+    "MDN/Python Software Foundation beginner materials",
+    "Kaggle Learn micro-courses",
+  ],
+  modules: [
+    {
+      slug: "spreadsheets-and-thinking-in-data",
+      number: 1,
+      title: "Spreadsheets & Thinking in Data",
+      level: "Beginner",
+      description:
+        "Rows, columns and formulas as a mindset: cleaning messy data, asking answerable questions, and presenting a finding.",
+      units: [
+        {
+          slug: "spreadsheet-fundamentals",
+          title: "Spreadsheet Fundamentals",
+          summary:
+            "Formulas, references, sorting and filtering — the tool every analyst touches daily.",
+          explainer: [
+            "A spreadsheet is the fastest feedback loop in analytics: change one cell and dependent numbers recalculate instantly. Master relative vs absolute references ($ signs) early — copy-pasting formulas correctly is half of practical spreadsheet skill.",
+            "Core functions form a surprisingly complete toolkit: SUM/AVERAGE/COUNT for aggregates, IF for logic, VLOOKUP/XLOOKUP or INDEX/MATCH for joining tables, SUMIFS/COUNTIFS for conditional aggregation. Most 'dashboard' work is clever composition of these.",
+            "Sorting, filtering and pivot tables are where exploration happens. Pivot tables deserve special attention: they teach you the universal shape of analysis — group by dimension, aggregate measure, then drill down — which reappears in SQL GROUP BY and pandas groupby verbatim.",
+            "Professional hygiene matters here too: never overwrite raw source data, keep calculations in dedicated columns/sheets, and document assumptions. Messy file structure destroys trust faster than wrong numbers.",
+          ],
+          resources: [
+            { title: "Google Sheets Training Course", url: "https://support.google.com/a/users/answer/9282959", source: "Google Workspace Learning Center" },
+            { title: "Excel Skills for Business (free to audit)", url: "https://www.coursera.org/learn/excel", source: "Coursera / Macquarie University" },
+          ],
+          practice:
+            "Download a public dataset of sales orders (CSV). Compute: total revenue by product category, top 5 customers by spend, month-over-month revenue change — pivot tables first, then re-do each one with functions like SUMIFS. Compare answers; they must match exactly.",
+          jobMarket:
+            "Excel/Sheets proficiency is listed in nearly every junior analyst posting. Interviews often include live exercises: given a sheet with problems, find insights and present them — pivots and XLOOKUP speed decide who finishes.",
+        },
+        {
+          slug: "cleaning-messy-data",
+          title: "Cleaning Messy Data",
+          summary:
+            "Real datasets arrive dirty: duplicates, blanks, inconsistent formats — establish a repeatable cleaning workflow.",
+          explainer: [
+            "Analysts joke that 80% of the job is cleaning; the joke is accurate. Raw data contains duplicates, misspellings ('Nairobi', 'nairobi', 'NBO'), mixed date formats, blank cells that mean different things, and columns that secretly hold two facts at once.",
+            "The discipline is systematic discovery before fixing: profile each column (type, range, distinct values, % missing), standardize deliberately (TRIM, LOWER, find-replace rules), handle missing values explicitly — drop rows, impute, or flag them as unknown — and write down which choice you made.",
+            "Every transformation must be reversible or re-runnable. Cleaning steps hidden inside manual edits can't be audited or repeated when next month's dump arrives; scripted steps (or a clearly documented checklist) turn cleaning into a process instead of an incident.",
+            "Validation closes the loop: row counts before/after, totals reconciling against source systems, sanity ranges (no negative ages). Announcing 'data quality: these caveats' earns analyst trust; silently hoping no one notices destroys careers.",
+          ],
+          resources: [
+            { title: "OpenRefine official documentation", url: "https://openrefine.org/docs", source: "OpenRefine" },
+            { title: "Tidy Data paper", url: "https://vita.had.co.nz/papers/tidy-data.html", source: "Hadley Wickham" },
+          ],
+          practice:
+            "Find a deliberately messy public CSV (e.g., Kaggle's NYC property sales). Profile every column first, list all issues you found, fix them (dedupe, standardize city names, parse dates), and document each decision with before/after counts. Deliverable: cleaned file plus a one-page cleaning log.",
+          jobMarket:
+            "'Walk me through how you clean data' is a standard interview question — interviewers listen for profiling-first thinking, explicit missing-value strategy and documentation habits, not tool names. Dirty-data take-home tasks are common in hiring rounds.",
+        },
+      ],
+    },
+    {
+      slug: "sql-the-analyst-workhorse",
+      number: 2,
+      title: "SQL: The Analyst Workhorse",
+      level: "Beginner",
+      description:
+        "Querying real databases: SELECT to joins and window functions — the single most requested skill in analytics hiring.",
+      units: [
+        {
+          slug: "select-where-group-by",
+          title: "SELECT, WHERE & GROUP BY",
+          summary:
+            "Asking a database precise questions: filtering rows, aggregating groups, ordering results.",
+          explainer: [
+            "SQL is declarative: you describe the result you want, the database figures out how. SELECT picks columns, WHERE filters rows, GROUP BY collapses similar rows into aggregates (COUNT, SUM, AVG) with HAVING filtering those aggregates — the direct descendant of the pivot-table shape from module 1.",
+            "The mental model that pays off forever: think of each query step operating on an intermediate table. FROM produces rows, WHERE removes some, GROUP BY clusters what's left, aggregates squash each cluster to one row, HAVING prunes clusters, ORDER BY sorts. Debugging a wrong query means checking which stage is off.",
+            "NULLs behave differently from values: NULL = NULL is not true, COUNT(column) skips NULLs while COUNT(*) counts all rows, and comparisons against NULL vanish silently. Most 'why is my total off?' mysteries are NULLs.",
+            "Dates and time zones cause their own class of bugs. Learn your database's date functions early — truncating timestamps to days, extracting months, computing intervals — because nearly every business question is 'over time'.",
+          ],
+          resources: [
+            { title: "SQLBolt — interactive SQL lessons", url: "https://sqlbolt.com/", source: "SQLBolt" },
+            { title: "Mode SQL Tutorial", url: "https://mode.com/sql-tutorial/", source: "Mode Analytics" },
+          ],
+          practice:
+            "Use SQLite/DB Browser on a public dataset (e.g., Chinook sample DB). Write ten queries of increasing difficulty: revenue by country, average order value by month, top 3 artists per genre using only joins + GROUP BY, and one query where you deliberately break it by forgetting GROUP BY rules and fix the error message.",
+          jobMarket:
+            "SQL is the #1 screened skill across data analyst, analytics engineer and even many PM interviews. Live SQL screens (write a query joining three tables with a filter and aggregation) decide first rounds at most companies.",
+        },
+        {
+          slug: "joins-and-modeling-basics",
+          title: "Joins & Data Modeling Basics",
+          summary:
+            "Combining tables correctly: INNER vs LEFT joins, keys, grain awareness, and star schemas in plain language.",
+          explainer: [
+            "Databases keep facts normalized across tables; analysis stitches them back together with JOINs on key columns. Choosing join type is choosing what survives: INNER keeps only matches, LEFT keeps everything from the left table plus matching right-side info (with NULLs where absent). Picking wrong changes totals silently — always compare row counts before and after a join.",
+            "Cardinality is the trap: joining an orders table to customers is safe if customer IDs are unique on the customer side; joining to a monthly-spend summary where a customer appears twelve times multiplies your revenue rows. Checking the grain ('one row per what?') of both sides before every join prevents the classic duplicated-metrics bug.",
+            "Analytics teams usually organize warehouses as star schemas: fact tables holding events/transactions at high volume, dimension tables describing entities (customers, products, dates). Analysts who understand this vocabulary read schemas instantly instead of guessing.",
+            "CTEs (WITH clauses) make complex logic readable as named steps: cleaned_orders AS (...), orders_per_customer AS (...) rather than nested subqueries. Readability is correctness insurance — someone must debug this at 9am Monday.",
+          ],
+          resources: [
+            { title: "PostgreSQL Tutorial", url: "https://www.postgresqltutorial.com/", source: "postgresqltutorial.com" },
+            { title: "Kimball Group — Dimensional Modeling Techniques", url: "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/", source: "Kimball Group" },
+          ],
+          practice:
+            "On the Chinook or Sakila sample DB: write each query twice, once with CTEs and once as subqueries, and note how much easier the CTE version is to modify. Then find one dataset pair where a LEFT join inflates row counts vs the source table; explain why, then fix it.",
+          jobMarket:
+            "Take-home SQL tests almost always feature a subtle join-grain gotcha; recognizing it and stating row-count checks aloud is precisely what senior reviewers look for in junior candidates.",
+        },
+        {
+          slug: "window-functions-ranking-running-totals",
+          title: "Window Functions: Ranking & Running Totals",
+          summary:
+            "ROW_NUMBER, RANK, LAG and running sums — calculations across related rows without collapsing them.",
+          explainer: [
+            "GROUP BY answers 'per group'; window functions answer 'within' — they compute across a set of related rows while keeping every row visible. PARTITION BY defines windows, ORDER BY inside them sets sequence, and the result lands on each row individually.",
+            "The everyday toolkit: ROW_NUMBER/RANK/DENSE_RANK for top-N-per-group problems ('latest order per customer', 'top 5 products per region'), SUM() OVER() for running totals, LAG()/LEAD() for previous-vs-current comparisons and period-over-period deltas.",
+            "Spotting window-function problems becomes instinct once you notice the phrasing: any question containing 'running', 'previous', 'change since', 'top N within each…' is a signal. Aggregates would collapse needed rows; windows preserve them.",
+            "Frame choice matters subtly: ROWS vs RANGE affects running-total behavior around ties and repeated values. Test edge cases with tiny hand-made tables before trusting results on production volumes.",
+          ],
+          resources: [
+            { title: "Window Functions guide", url: "https://mode.com/sql-tutorial/sql-window-functions/", source: "Mode Analytics" },
+            { title: "Advanced SQL — Kaggle Learn", url: "https://www.kaggle.com/learn/advanced-sql", source: "Kaggle" },
+          ],
+          practice:
+            "Classic ladder on Chinook: number invoices per customer chronologically (ROW_NUMBER), pull each customer's latest invoice and its total, compute month-over-month revenue change using LAG, and produce a cumulative yearly sales curve. Bonus: employees ranked by sales per region with DENSE_RANK — explain how ties differ from ROW_NUMBER.",
+          jobMarket:
+            "Window questions dominate mid-level analyst screens: 'second-highest sale per store', 'month-over-month growth' — near-verbatim asks. Fluent OVER (PARTITION BY ...) usage separates 'can write SELECT' candidates from hireable ones.",
+        },
+      ],
+    },
+    {
+      slug: "statistics-and-python-for-analysis",
+      number: 3,
+      title: "Statistics & Python for Analysis",
+      level: "Intermediate",
+      description:
+        "Descriptive stats, distributions and correlation pitfalls — then pandas and visualization to deliver full analyses.",
+      units: [
+        {
+          slug: "descriptive-statistics-distributions",
+          title: "Descriptive Statistics & Distributions",
+          summary:
+            "Mean vs median, spread, outliers, distributions — summarizing data without lying with it.",
+          explainer: [
+            "Every distribution has three stories: center (mean/median), spread (standard deviation, quartiles) and shape (skew, modality). The mean alone is a lie when data is skewed — one billionaire walks into a bar and the average patron is wealthy while nobody's income changed. Median with IQR is the honest summary for skewed money-like data.",
+            "Outliers are decisions, not accidents: investigate first (data error? genuine extreme?), handle deliberately, disclose always. Removing them silently to prettify charts is how analysts get caught.",
+            "Correlation measures linear association but invites two famous fallacies: correlation ≠ causation, and small samples manufacture drama. Confounders ('ice cream sales correlate with drownings') mean behind-the-scenes variables drive both; only experiments or careful design can support causal claims.",
+            "Sampling underlies everything: you estimate populations from samples, and every statistic carries uncertainty. A grasp of standard error beats memorizing formulas — it tells you which differences between groups are real signal versus noise.",
+          ],
+          resources: [
+            { title: "OpenIntro Statistics (free book)", url: "https://www.openintro.org/book/os/", source: "OpenIntro" },
+            { title: "Khan Academy Statistics & Probability", url: "https://www.khanacademy.org/math/statistics-probability", source: "Khan Academy" },
+          ],
+          practice:
+            "Take any real dataset (sales, salaries, housing): compute mean/median/mode plus std/quantiles, identify skew visually with histograms and boxplots, find outliers, investigate whether they're errors or truth. Write five bullet summaries a non-technical manager would understand — no jargon.",
+          jobMarket:
+            "'How would you check if this metric change is significant?' and spotting misleading averages appear in analyst interviews constantly. Business stakeholders probe whether your numbers mislead — statistics fluency protects both insights and reputation.",
+        },
+        {
+          slug: "pandas-foundations",
+          title: "Pandas Foundations",
+          summary:
+            "DataFrames as the Swiss-army knife: filtering, groupby, merging and reshaping — SQL thinking in Python form.",
+          explainer: [
+            "Pandas gives you SQL's power inside Python: DataFrames are tables, filter/groupby/join mirror WHERE/GROUP BY/JOIN. If you came through the SQL module, most methods will feel familiar — df[df.col > x] is WHERE, df.groupby('city').sum() is GROUP BY, merge() is JOIN.",
+            "The groupby-split-apply-combine pattern is the heart of analysis work: split rows by key, apply an aggregation or transformation per piece, recombine. Practically all of business reporting reduces to fluent variations of this one idea.",
+            "Know the rough edges early: chained indexing causes SettingWithCopyWarning havoc (use .loc), dtypes silently turn numbers into strings ('object') ruining math, dates need explicit parsing. Reading .info() and .describe() before anything else is the professional habit.",
+            "Reshaping completes the toolkit — pivot/melt convert wide↔long forms because plotting libraries, databases and humans each prefer different shapes of the same data.",
+          ],
+          resources: [
+            { title: "pandas Getting Started tutorials", url: "https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html", source: "pandas official docs" },
+            { title: "Kaggle Learn — Pandas", url: "https://www.kaggle.com/learn/pandas", source: "Kaggle" },
+          ],
+          practice:
+            "Re-run your SQL module exercises in pandas on the same dataset: filters, joins (merge), aggregations and top-N-per-group. Cross-check answers against your SQL results column by column — where they disagree, find out why (dtype! nulls!). Deliverable: a notebook showing parity between SQL and pandas results.",
+          jobMarket:
+            "Python/pandas appears in nearly every mid-and-above analyst JD. Take-home tasks are overwhelmingly 'notebook + dataset' formats: clean, analyze, chart, conclude. Cleanliness and narrative structure count as much as code cleverness.",
+        },
+        {
+          slug: "visualization-and-storytelling",
+          title: "Visualization & Data Storytelling",
+          summary:
+            "Charts that answer questions, dashboards that don't deceive, and structuring findings so people act.",
+          explainer: [
+            "A visualization is an argument made visible. Every chart choice encodes claims: bar length implies magnitude comparisons, line implies trend over ordered time, scatter implies relationship. Picking form after message — not before — keeps charts honest and useful.",
+            "The classic distortions are well-documented: truncated y-axes exaggerating changes, pie charts hiding proportions beyond four slices, dual axes inventing relationships. Standard practice: zero-baseline bars, consistent scales, direct labels over legends.",
+            "Structure communication like an executive memo: headline finding first ('Revenue dropped 12% in Q3, driven by churned mid-market accounts'), then evidence chart by chart, then recommendation. Titles stating conclusions ('Churn doubled in August') beat labels describing content ('Monthly churn rates').",
+            "Dashboards earn recurring value when tied to decisions: every tile should trigger an action if its number crosses a threshold. Cute-but-unused metrics decay into wallpaper — curate ruthlessly.",
+          ],
+          resources: [
+            { title: "Data Visualization course materials", url: "https://kieranhealy.org/publications/dataviz/", source: "Kieran Healy" },
+            { title: "Storytelling with Data (blog)", url: "http://www.storytellingwithdata.com/blog", source: "SWD" },
+            { title: "Matplotlib tutorials", url: "https://matplotlib.org/stable/tutorials/index.html", source: "Matplotlib" },
+          ],
+          practice:
+            "Capstone mini-project: take your cleaned dataset from module 1, ask three real questions, answer them with pandas + matplotlib/seaborn charts, and assemble a single-page report (headline → three chart sections → recommendation). Bonus: build a dashboard version in a free BI tool (Looker Studio/Metabase) from the same data.",
+          jobMarket:
+            "Final-round analytics interviews often require presenting a portfolio project to non-technical interviewers — clarity of story decides offers more than model complexity. Publicly posting write-ups builds exactly this muscle and doubles as a portfolio.",
+        },
+      ],
+    },
+  ],
+};
+
+export const courses: Course[] = [csFundamentals, softwareEngineering, dataAnalytics];
 
 export const disciplines = [
   {
@@ -684,7 +893,7 @@ export const disciplines = [
     name: "Data Analytics",
     icon: "📊",
     blurb: "SQL, spreadsheets, statistics, Python for analysis, BI tools.",
-    status: "coming-soon" as const,
+    status: "live" as const,
   },
   {
     slug: "networking-security",
