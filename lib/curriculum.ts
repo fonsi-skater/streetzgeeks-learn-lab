@@ -1059,19 +1059,12 @@ const networkingSecurity: Course = {
   ],
 };
 
-export const courses: Course[] = [csFundamentals, softwareEngineering, dataAnalytics];
-      ],
-    },
-  ],
-};
-
-export const courses: Course[] = [csFundamentals, softwareEngineering, dataAnalytics];
-      ],
-    },
-  ],
-};
-
-export const courses: Course[] = [csFundamentals, softwareEngineering, dataAnalytics];
+export const courses: Course[] = [
+  csFundamentals,
+  softwareEngineering,
+  dataAnalytics,
+  networkingSecurity,
+];
 
 export const disciplines = [
   {
@@ -1100,7 +1093,7 @@ export const disciplines = [
     name: "Networking & Security",
     icon: "🌐",
     blurb: "TCP/IP, subnetting, protocols, security fundamentals.",
-    status: "coming-soon" as const,
+    status: "live" as const,
   },
   {
     slug: "database-administration",
